@@ -9,6 +9,9 @@ __pycache__/
 dist/
 build/
 
+# Local-only sound effects library (651 MB, too large to publish)
+assets/Sfx/
+
 # Local-only large media (exceeds GitHub's comfortable size)
 The styles/06- Roblox/Roblox-Shorts-Skill.zip
 assets/Image's/Copy of Earth.png
