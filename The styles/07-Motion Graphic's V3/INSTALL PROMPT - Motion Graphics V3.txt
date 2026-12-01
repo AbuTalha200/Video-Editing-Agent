@@ -1,0 +1,37 @@
+MOTION GRAPHICS V3: a free Claude Code skill
+
+Editorial story motion graphics, learned frame by frame from 4 story reels (a Steve Jobs story, a Thomas Edison story, a
+marketing story about Al Ries, and how Costco gives away free food) and measured with a motion tool so it copies their
+energy too. Real people cut out and rising out of cards with their name behind their head, real pages with a highlighter on
+the exact words, and every word landing on screen the moment it's said. 9:16 for shorts and 16:9 for YouTube. Use the local
+AI voice or your own recording, and you can put your own face in it as one of the scenes.
+
+Cost: $0 in the skill. No AI video, no API keys, no credits. Everything renders on your computer with free tools.
+Your Claude usage is the only cost. Use Opus 5.5 for the install (type /model in Claude Code to switch).
+Needs: Claude Code, Node.js 22+, ffmpeg, and ~1.5 GB of disk for the voice and word-timing models (shared with the Arcade skill). Optional: whisper.cpp if you use your own recording. Music: drop your own no-copyright track in as assets/audio/music.mp3 (without one, it's voice + effects).
+
+HOW TO INSTALL (5–15 minutes, most of it downloads)
+1. Download Motion-Graphics-V3-Skill (the zip). Don't unzip it.
+2. Open Claude Code (in any folder) and start a new session.
+3. Copy everything between the lines below, paste it into Claude Code, and press Enter.
+
+------------------------------------------------------------ copy from here
+Install my free "motion-graphics-v3" Claude Code skill, make sure it works, then ask me what video I want to make.
+
+1. FIND IT. I downloaded "Motion-Graphics-V3-Skill" (probably from Skool or Google Drive). Look in ~/Downloads first, then ~/Desktop. It may be a zip, a folder, or a zip inside another zip; unzip into a temporary folder as needed. The right folder has a SKILL.md that starts with "name: motion-graphics-v3" and a kit folder with kit.js. If you can't find it, ask me where it is.
+
+2. INSTALL IT to ~/.claude/skills/motion-graphics-v3/ (on Windows: %USERPROFILE%\.claude\skills\motion-graphics-v3). If that folder already exists, move the old one OUT of the skills folder first, to ~/.claude/skill-backups/motion-graphics-v3-<today's date> (a backup left inside ~/.claude/skills/ loads as a duplicate skill). Copy the whole folder, then run: chmod +x ~/.claude/skills/motion-graphics-v3/tools/*.sh
+
+3. SET UP AND TEST. Run  bash ~/.claude/skills/motion-graphics-v3/tools/setup.sh  until it prints "All set". If something is missing, install it the free, official way for my computer (Node.js LTS from nodejs.org or Homebrew; ffmpeg with Homebrew, winget or apt; Chrome from google.com/chrome). Ask me before any step that needs my password. Then run  bash ~/.claude/skills/motion-graphics-v3/tools/selftest.sh  until it prints "SELFTEST PASSED", and look at the contact sheet it names yourself.
+
+4. SHOW ME. Open the test video (~/motion-graphics-v3/_selftest/renders/selftest.mp4) so I can see and hear it.
+
+5. ASK ME WHAT TO MAKE. Read ~/.claude/skills/motion-graphics-v3/SKILL.md and follow it. Ask me for the story in ONE message with defaults (the subject, 9:16 or 16:9, AI voice or my own recording). Write the script and the sources (every claim checked against two sources), show them on one screen and ask "Build it?". Then build it in ~/motion-graphics-v3/<short-name>/ following SKILL.md (real images and pages with their licences), look at the snapshots yourself, render the MP4 with voice and sound, open it for me, and list the sources.
+
+Rules: keep everything $0 and local. Never generate images or video with AI yourself. Ask me before anything that needs my password. Don't change anything outside ~/.claude/skills/motion-graphics-v3, ~/.claude/skill-backups, ~/motion-graphics-v3, ~/.cache/motion-graphics-v3 and the free tools above. At the end, tell me how to start next time (just ask for it in any new Claude Code session) and remind me to start a new Claude Code session so the skill loads by itself.
+------------------------------------------------------------ to here
+
+AFTER INSTALLING (in a new session), TRY:
+- "Motion graphics V3: the story of my company." (then paste your story)
+- "Motion graphics V3, 9:16: how Airbnb was born."
+- "Motion graphics V3, 16:9, with my own recording: here is the file."

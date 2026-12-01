@@ -1,0 +1,37 @@
+ARCADE MOTION GRAPHICS: a free Claude Code skill
+
+A 30-second 9:16 story told like an 8-bit video game: a health bar that shows how far we are in the story, a coin counter
+for what the hero collects, key words popping in pixel type, and real photos dropped into the game that scan into pixels.
+Learned frame by frame from a McDonald's UK ad (750 frames) plus a pixel loop in an old TV. Narrated by a local AI voice,
+with an original chiptune made in code. Works for any story with a start and a win: how a company started, a product
+launch, a founder's first year, even a local business. Comes with the full "How Mario was born" example.
+
+Cost: $0 in the skill. No AI video, no API keys, no credits. Everything renders on your computer with free tools.
+Your Claude usage is the only cost. Use Opus 5.5 for the install (type /model in Claude Code to switch).
+Needs: Claude Code, Node.js 22+, ffmpeg, and ~1.5 GB of disk for the voice and word-timing models (shared with the Motion Graphics V3 skill: install both and it downloads once).
+
+HOW TO INSTALL (5–15 minutes, most of it downloads)
+1. Download Arcade-Motion-Graphics-Skill (the zip). Don't unzip it.
+2. Open Claude Code (in any folder) and start a new session.
+3. Copy everything between the lines below, paste it into Claude Code, and press Enter.
+
+------------------------------------------------------------ copy from here
+Install my free "arcade-motiongraphics" Claude Code skill, make sure it works, then ask me what video I want to make.
+
+1. FIND IT. I downloaded "Arcade-Motion-Graphics-Skill" (probably from Skool or Google Drive). Look in ~/Downloads first, then ~/Desktop. It may be a zip, a folder, or a zip inside another zip; unzip into a temporary folder as needed. The right folder has a SKILL.md that starts with "name: arcade-motiongraphics" and a kit folder with arcade.js. If you can't find it, ask me where it is.
+
+2. INSTALL IT to ~/.claude/skills/arcade-motiongraphics/ (on Windows: %USERPROFILE%\.claude\skills\arcade-motiongraphics). If that folder already exists, move the old one OUT of the skills folder first, to ~/.claude/skill-backups/arcade-motiongraphics-<today's date> (a backup left inside ~/.claude/skills/ loads as a duplicate skill). Copy the whole folder, then run: chmod +x ~/.claude/skills/arcade-motiongraphics/tools/*.sh
+
+3. SET UP AND TEST. Run  bash ~/.claude/skills/arcade-motiongraphics/tools/setup.sh  until it prints "All set". If something is missing, install it the free, official way for my computer (Node.js LTS from nodejs.org or Homebrew; ffmpeg with Homebrew, winget or apt; Chrome from google.com/chrome). Ask me before any step that needs my password. Then run  bash ~/.claude/skills/arcade-motiongraphics/tools/selftest.sh  until it prints "SELFTEST PASSED", and look at the contact sheet it names yourself.
+
+4. SHOW ME. Open the test video (~/arcade-motiongraphics/_selftest/renders/selftest.mp4) so I can see and hear it.
+
+5. ASK ME WHAT TO MAKE. Read ~/.claude/skills/arcade-motiongraphics/SKILL.md and follow it. Ask me for the story in ONE message with defaults (the subject, 9:16, about 30 seconds). Write the script (every fact checked against two sources) and the world-by-world plan, show them on one screen and ask "Build it?". Then build it in ~/arcade-motiongraphics/<short-name>/ following SKILL.md, look at the contact sheets yourself, render the MP4 with voice, music and sound, open it for me, and list the sources and image credits.
+
+Rules: keep everything $0 and local. Never generate images or video with AI yourself. Ask me before anything that needs my password. Don't change anything outside ~/.claude/skills/arcade-motiongraphics, ~/.claude/skill-backups, ~/arcade-motiongraphics, ~/.cache/motion-graphics-v3 and the free tools above. At the end, tell me how to start next time (just ask for it in any new Claude Code session) and remind me to start a new Claude Code session so the skill loads by itself.
+------------------------------------------------------------ to here
+
+AFTER INSTALLING (in a new session), TRY:
+- "Tell the story of Nike, arcade style."
+- "Arcade motion graphics: how YouTube started."
+- "Make an arcade-style video for my dental clinic: level 1, the first patient."

@@ -1,0 +1,24 @@
+Install my free video editor skills, Editor V2 and Editor V3, and prove they work.
+
+1. FIND THEM. I downloaded one or both from Google Drive or Skool. Look in ~/Downloads first, then ~/Desktop, for anything named like "NextPhase-EditorV2" and "NextPhase-EditorV3". Each may be a .zip, a folder, or a .zip inside another .zip. Unzip into a temporary folder as needed until you find skill/editor-v2/SKILL.md and/or skill/editor-v3/SKILL.md. Tell me which ones you found. If you can't find either, ask me where they are. Do steps 2 to 4 for each one I have.
+
+2. INSTALL. Copy the whole skill folder to ~/.claude/skills/editor-v2/ or ~/.claude/skills/editor-v3/. On Windows, do all of this inside WSL. If that folder already exists, move the old one OUT of the skills folder first, to ~/.claude/skill-backups/<name>-<today's date>, because a backup left inside ~/.claude/skills/ loads as a duplicate skill.
+
+3. SET UP THE TOOLS. Run: bash ~/.claude/skills/<name>/scripts/setup.sh --speech
+It checks ffmpeg and Python, then installs a private Python environment in ~/.cache/<name>, the word-timing tool and the sound effects, all free, with no password. If a line says MISSING, install that tool the free, official way for my computer (ffmpeg with Homebrew or apt, Python from python.org). Ask me before any step that needs my password. Run it again until it prints "All set".
+
+4. SHOW ME. Run: ~/.claude/skills/<name>/scripts/py ~/.claude/skills/<name>/scripts/demo.py
+It takes under a minute or two and must print "DEMO OK". Its pictures are placeholders drawn in code. Look at ~/<name>/_demo/sheet.jpg yourself first and tell me if anything looks off, then open ~/<name>/_demo/demo.mp4 for me with the sound on.
+
+5. IF I HAVE EDITOR V2, ask me this one question and wait: "Do you want the huge captions behind you and the end title you stand in front of? They need PyTorch, about 1 GB, a one-time download." If I say yes, run: bash ~/.claude/skills/editor-v2/scripts/setup.sh --matte
+
+6. TELL ME in plain words:
+- what you installed and where
+- that the install cost nothing and used no credits
+- Editor V2 is free to run on my computer
+- Editor V3 edits for free on my computer, but its silhouette clips are made in Higgsfield and use my credits, so I need to connect a Higgsfield account. About 100 credits for a 70 second video at the time this was written. It shows me the cost and waits for my yes first
+- what to record. Editor V2: one take talking to the camera, plus B-roll of me working if I have it. Editor V3: one take to the camera, and the same script filmed from the side
+- what I can say next time, for example: "Edit ~/Desktop/my-video.mov with Editor V2" or "Make an Editor V3 video from ~/Desktop/front.mov and ~/Desktop/side.mov"
+Also remind me to start a new Claude Code session so the skills load, and that they never post anything for me.
+
+Rules: don't spend any credits or use any paid tool during this install. Don't change anything outside ~/.claude/skills/editor-v2, ~/.claude/skills/editor-v3, ~/.claude/skill-backups, ~/editor-v2, ~/editor-v3, ~/.cache/editor-v2, ~/.cache/editor-v3 and the free tools listed above. Never publish, post or upload anything.

@@ -1,0 +1,74 @@
+# Handoff Contract
+
+Agents in this pack work as separate skills. They do **not** rely on chat memory. Every agent reads its declared inputs from disk, writes outputs to its folder, and updates `STATE.md`. The Orchestrator validates outputs before advancing.
+
+## Project folder layout
+
+```
+projects/<slug>/
+  STATE.md
+  brief/
+    creative-brief.md
+  style/
+    style-kit.md
+  script/
+    script.md
+    transcript.json
+    cleaned-timeline.json
+    motion-annotations.md
+  scenes/
+    scene-01/
+      direction-brief.md
+      assets/
+        refs.md
+        refs/            # downloaded reference images/clips
+      variants/
+        v1/  v2/  v3/   # self-contained preview folders
+      selected.txt       # chosen variant id
+    scene-02/ ...
+  music/
+    shortlist.md
+    selected.md
+  sfx/
+    cue-list.md
+    assets/
+  audio/
+    voiceover.*
+    mix.wav
+    mix-report.md
+  captions/
+    captions.srt
+    style.md
+  render/
+    output/
+  versions/
+    snapshots/           # timestamped STATE.md + key files copies
+  notes/
+    notes.md             # user feedback imported from VideoHub or chat
+```
+
+## Agent I/O
+
+| Agent | Reads | Writes |
+|---|---|---|
+| Orchestrator | all of the above | `STATE.md`, routing decisions |
+| Style Agent | `brief/creative-brief.md`, user reference | `style/style-kit.md`, style skill folder |
+| Editor | source video/audio, `brief/creative-brief.md`, `style/style-kit.md` | `script/*` |
+| Creative Director | `script/*`, `style/style-kit.md`, brand kit | `scenes/scene-NN/direction-brief.md` |
+| Asset Hunter | `scenes/scene-NN/direction-brief.md` | `scenes/scene-NN/assets/*` |
+| Motion Designer | `direction-brief.md`, `assets/*`, `style/style-kit.md` | `scenes/scene-NN/variants/v1..v3/`, `selected.txt` |
+| Builder | `scenes/*/selected.txt`, `variants/*`, `audio/*`, `captions/*` | `render/output`, VideoHub project |
+| Music Agent | `brief/creative-brief.md`, user music folder | `music/shortlist.md`, `music/selected.md` |
+| SFX + Mixer | timeline, `music/selected.md`, user sfx folder | `sfx/*`, `audio/mix.wav`, `audio/mix-report.md` |
+| Caption Agent | `script/transcript.json`, `audio/voiceover.*` | `captions/*` |
+| TTS Agent | `script/script.md` | `audio/voiceover.*` |
+| Reviewer | whole project | `notes/review-*.md` + reopen notes |
+
+## Rules
+
+- Never write into another agent's folder.
+- Never delete files; list and ask.
+- Update `STATE.md` at the start and end of every phase: `phase`, `status`, `decisions`, `next_gate`, `blockers`.
+- Snapshot before every user gate: copy `STATE.md` + the phase outputs into `versions/snapshots/<timestamp>/`.
+- If an expected input is missing, stop and report it in `STATE.md` under `blockers`; do not invent data.
+- Use absolute paths in logs, relative paths in docs.

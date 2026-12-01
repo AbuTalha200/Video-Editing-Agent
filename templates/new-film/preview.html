@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Film — Preview</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B1B2B; }
+    canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <script src="design.js"></script>
+  <script src="shots.js"></script>
+  <script src="film.js"></script>
+  <script>
+    // Standalone preview driver. VideoHub uses its own render.js instead.
+    (function () {
+      const canvas = document.getElementById("stage");
+      const ctx = canvas.getContext("2d");
+      const start = performance.now();
+      const dur = (window.VH_SCENES || []).reduce((m, s) => Math.max(m, s.t1), 10);
+      function frame(now) {
+        const t = ((now - start) / 1000) % dur;
+        window.renderOut(t);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+DOCUMENTARY DEPTH: a free Claude Code skill
+
+Short true-story documentaries made entirely in code: one camera that never cuts, flying over a real map, real archive
+photographs and real public-domain footage dropped where the story happens, the key line of a real document circled in
+red on the narrator's word, then the camera tilts into a side view of the ocean and dives to the floor. Flat drawn figures
+("you" in a life jacket, the ship, the wreck), bold caps labels with green checks and red crosses, a "what would you do?"
+options card, size comparisons and a depth gauge. Free local narrator, sound made in code, 1080p MP4.
+It is Amine's Documentary Film skill merged with the deep-sea explainer look (the Depth Theory style from the video).
+Comes with the full 98-second shark film from the video (the USS Indianapolis, 1945) and the Endurance film (Shackleton, 1915).
+
+Cost: $0 in the skill. No AI video, no API keys, no credits. Everything renders on your computer with free tools.
+Your Claude usage is the only cost. Use Opus 5.5 for the install (type /model in Claude Code to switch).
+Needs: Claude Code, Node.js 20+, Python 3.10+, ffmpeg, and about 1.5 GB of disk (the renderer, the voice and the word-timing model download once).
+Each film is about 1 to 1.5 minutes. For a long YouTube video, make several and join them as chapters.
+
+HOW TO INSTALL (10 to 20 minutes, most of it downloads)
+1. Download Documentary-Depth (the zip). Don't unzip it.
+2. Open Claude Code (in any folder) and start a new session.
+3. Copy everything between the lines below, paste it into Claude Code, and press Enter.
+
+------------------------------------------------------------ copy from here
+Install my free "documentary-depth" Claude Code skill, make sure it works, then ask me what film I want to make.
+
+1. FIND IT. I downloaded "Documentary-Depth" (probably from Skool or Google Drive). Look in ~/Downloads first, then ~/Desktop. It may be a zip, a folder, or a zip inside another zip; unzip into a temporary folder as needed. The right folder has a SKILL.md that starts with "name: documentary-depth" and an engine folder with depth.js. If you can't find it, ask me where it is.
+
+2. INSTALL IT to ~/.claude/skills/documentary-depth/ (on Windows, do all of this inside WSL). If that folder already exists, move the old one OUT of the skills folder first, to ~/.claude/skill-backups/documentary-depth-<today's date> (a backup left inside ~/.claude/skills/ loads as a duplicate skill). Copy the whole folder, then run: chmod +x ~/.claude/skills/documentary-depth/*.sh ~/.claude/skills/documentary-depth/tools/*.sh
+
+3. SET UP AND TEST. Run  bash ~/.claude/skills/documentary-depth/setup.sh --voice --align  until it prints "Ready." If something is missing, install it the free, official way for my computer (Node.js LTS from nodejs.org or Homebrew; Python from python.org; ffmpeg with Homebrew, winget or apt; curl). Ask me before any step that needs my password. Then run  bash ~/.claude/skills/documentary-depth/selftest.sh  until it prints "SELFTEST PASSED", and look at the four Indianapolis stills it names yourself.
+
+4. SHOW ME. Open the test film (~/.claude/skills/documentary-depth/films/first-flight/out/first-flight.mp4) and the four stills so I can see and hear it. Then ask me if I want the full shark film rendered too (bash tools/render.sh indianapolis after tools/snap.sh indianapolis --probe and tools/sound.py indianapolis; it takes 10 to 30 minutes and about 1 GB while it renders).
+
+5. ASK ME WHAT TO MAKE. Read ~/.claude/skills/documentary-depth/SKILL.md and follow it, with all of its stops. Ask me for a TRUE story in ONE message with defaults (best: something at sea, under the ice or in the deep, about 60 to 90 seconds, the free Kokoro voice). Write STORY.md (every fact with its source) and the script, show them on one screen and ask "Build it?". Find the real photographs and footage (public domain, CC0, CC BY or Pexels only) and list them with their licences before using them. Show me the beat table and wait for my OK. Then build the film, look at the stills yourself, render the MP4 with voice and sound, open it for me, and list every source and credit.
+
+Rules: keep everything $0 and local. Never generate images or video with AI yourself, and never show a drawing or a stock clip as if it were the real event: name tags say what each clip really is. Ask me before anything that needs my password. Don't change anything outside ~/.claude/skills/documentary-depth, ~/.claude/skill-backups and the free tools above. At the end, tell me how to start next time (just ask for it in any new Claude Code session) and remind me to start a new Claude Code session so the skill loads by itself.
+------------------------------------------------------------ to here
+
+AFTER INSTALLING (in a new session), TRY:
+- "Make a documentary depth film: the sinking of the Titanic."
+- "Documentary depth: Apollo 13, picture this, you're..."
+- "A 60-second documentary about the USS Thresher, with real Navy footage."

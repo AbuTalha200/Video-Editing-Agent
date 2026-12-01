@@ -1,0 +1,56 @@
+FACELESS VIDEOS v2: a free Claude Code skill
+
+Narrated faceless videos for YouTube, TikTok, Reels and Shorts. Everything is built in code on your own computer,
+with a local AI voice. There are five ready styles:
+  1 · Lamplit Ink: a hand-inked cartoon survival story in 9:16. It's a "Part 1" series with a beanie stick-figure
+      hero, real numbers on cream cards, a creepy thread and a cliffhanger.
+  2 · Red Ghost: a horror / true-crime reconstruction. Glowing ember-red faceless people move through a dim 3D room,
+      with yellow captions. 30-second stories (9:16 + 16:9) or a 1-minute true case (9:16).
+  3 · Sunlit Explainer: a Zack D. Films–style 3D explainer. It does 16:9 history stories with 3D people in warm sun,
+      or 9:16 "what would happen if" science shorts with lava, explosions and particles.
+  4 · Stickman (NEW): a "What if…?" story acted by stick figures in flat illustrated rooms, with one picture per
+      clause and gold step cards. 16:9 and 9:16 from one build.
+  5 · Clay Atlas (NEW): a documentary explainer (a heist, an event, "how X happened") with faceless clay figures,
+      aerial dioramas, parchment maps and dates. You make ~12 still images in your own image tool from prompts
+      Claude writes; a 3D depth camera and code graphics do all the motion.
+
+What's in this folder:
+  • faceless-videos-skill-v2.zip    → the skill (download this; don't unzip it)
+  • Preview - all 5 styles.mp4      → what it makes (56 s)
+  • INSTALL PROMPT                  → this file
+
+Cost: $0 in the skill. There's no AI video, no API keys and no credits. The voice, word timing, pictures, music and
+render all run on your computer with free tools. The only extra is Clay Atlas: its still images come from whatever
+image tool you already use. Your Claude usage is the only other cost.
+Needs: Claude Code, Node.js 22+, ffmpeg, Google Chrome and ~1 GB of disk for the voice and Whisper models. Claude
+installs anything missing for free. Optional: the music model (~15 GB) and the Clay Atlas depth model (~0.1 GB).
+A Mac with Apple Silicon is the smoothest; Windows and Linux work with Chrome installed.
+Already have v1? Same steps. Claude moves v1 to a backup folder and installs v2 in its place.
+
+HOW TO INSTALL (5–15 minutes, most of it downloads)
+1. Download the zip. Don't unzip it.
+2. Open Claude Code (in any folder).
+3. Copy everything between the lines below, paste it into Claude Code, and press Enter.
+
+------------------------------------------------------------ copy from here
+Install my free "faceless-videos" Claude Code skill (version 2, five styles), make sure it works, then ask me what video I want to make.
+
+1. FIND IT. I downloaded "faceless-videos-skill-v2.zip" (probably from Skool or Google Drive). Look in ~/Downloads first, then ~/Desktop. It may be a .zip, a folder, or a .zip inside another .zip; unzip into a temporary folder as needed. The right folder has a SKILL.md that starts with "name: faceless-videos" and a styles folder with five styles (lamplit-ink, red-ghost, sunlit-explainer, stickman, clay-atlas). If you can't find it, ask me where it is.
+
+2. INSTALL IT to ~/.claude/skills/faceless-videos/ (on Windows: %USERPROFILE%\.claude\skills\faceless-videos). If that folder already exists (for example v1), move the old one OUT of the skills folder first, to ~/.claude/skill-backups/faceless-videos-<today's date> (a backup left inside ~/.claude/skills/ loads as a duplicate skill). Copy the whole folder, then run: chmod +x ~/.claude/skills/faceless-videos/scripts/*.sh ~/.claude/skills/faceless-videos/scripts/py ~/.claude/skills/faceless-videos/scripts/music/*.sh
+
+3. SET UP AND TEST. Run  bash ~/.claude/skills/faceless-videos/scripts/setup.sh  until it prints "All set". If something is missing, install it the free, official way for my computer (Node.js LTS from nodejs.org or Homebrew; ffmpeg with Homebrew, winget or apt; Chrome from google.com/chrome). Ask me before any step that needs my password. Then run  bash ~/.claude/skills/faceless-videos/scripts/selftest.sh  (a few minutes) until it prints "SELFTEST PASSED", and look at the contact sheets it names yourself.
+
+4. SHOW ME. Open the three 4-second test clips the self-test made in ~/faceless-videos/_selftest/ (Stickman, Clay Atlas and the Sunlit volcano) so I can see and hear them. Tell me that  bash ~/.claude/skills/faceless-videos/scripts/selftest.sh --all  tests all five styles and all seven examples (about 6–10 minutes) if I want to see them all.
+
+5. ASK ME WHAT TO MAKE. Read ~/.claude/skills/faceless-videos/SKILL.md and follow it. Ask me which style I want (Lamplit Ink story cartoon, Red Ghost horror / true crime, Sunlit 3D explainer, Stickman what-if, Clay Atlas documentary) with your recommendation, and ask for a link to a video whose format I like if I have one. Ask your intake questions in ONE message with defaults. Show me the script and shot plan on one screen and ask "Build it?". Then build it in ~/faceless-videos/<short-name>/, check every shot yourself, render the MP4 with voice, music and sound, open it for me, and write the title and caption. For Clay Atlas, write me the image prompts and wait for my images. Never generate images or video yourself.
+
+Rules: keep everything $0 and local. Never generate images or video with AI yourself. Never copy another creator's script or shots: take the format, write a new story and fact-check it. Ask before anything that needs my password or a big download (the optional ACE-Step music is ~15 GB; the optional Clay Atlas depth model is ~0.1 GB, via setup.sh --depth). Don't change anything outside ~/.claude/skills/faceless-videos, ~/.claude/skill-backups, ~/faceless-videos, ~/.faceless-videos and the free tools above. At the end, tell me how to start next time (just ask for a faceless video in any new Claude Code session) and remind me to start a new Claude Code session so the skill loads by itself.
+------------------------------------------------------------ to here
+
+AFTER INSTALLING (in a new session), TRY:
+- "Make a faceless story video: what would you do if you got stuck in an elevator for 3 days? Part 1."
+- "Make a Red Ghost true-crime short about a famous unsolved case, about 1 minute."
+- "Make a vertical 3D explainer: what would happen if you dropped a bowling ball from space?"
+- "Make a stickman video: what if you woke up 100 years in the future? Here's what you do first."
+- "Make a Clay Atlas documentary about the 1911 theft of the Mona Lisa. Write me the image prompts."

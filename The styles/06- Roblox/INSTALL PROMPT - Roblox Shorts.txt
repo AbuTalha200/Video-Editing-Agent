@@ -1,0 +1,37 @@
+ROBLOX SHORTS: a free Claude Code skill
+
+Roblox-animation family shorts like the big Roblox channels ("When there's one slice of pizza left", "When you hear
+mom's car in the driveway"): 30-second 9:16 videos with the title on screen from the first frame, every family member
+reacting one at a time, and a twist at the end. Real 3D built in code (three.js) on your own computer, with music and
+cartoon sound effects made in code too. The Block Family cast, house and look are locked by 7 reference style sheets that
+come inside the skill (style/ folder), so every video looks the same family.
+
+Cost: $0 in the skill. No AI video, no API keys, no credits. Everything renders on your computer with free tools.
+Your Claude usage is the only cost. Use Opus 5.5 for the install (type /model in Claude Code to switch).
+Needs: Claude Code, Node.js 22+, ffmpeg, Google Chrome. Mac recommended (Apple Silicon renders a 30 s short in about 30 s).
+
+HOW TO INSTALL (5–15 minutes, most of it downloads)
+1. Download Roblox-Shorts-Skill (the zip). Don't unzip it.
+2. Open Claude Code (in any folder) and start a new session.
+3. Copy everything between the lines below, paste it into Claude Code, and press Enter.
+
+------------------------------------------------------------ copy from here
+Install my free "roblox-shorts" Claude Code skill, make sure it works, then ask me what video I want to make.
+
+1. FIND IT. I downloaded "Roblox-Shorts-Skill" (probably from Skool or Google Drive). Look in ~/Downloads first, then ~/Desktop. It may be a zip, a folder, or a zip inside another zip; unzip into a temporary folder as needed. The right folder has a SKILL.md that starts with "name: roblox-shorts" and a style folder with 7 reference sheets. If you can't find it, ask me where it is.
+
+2. INSTALL IT to ~/.claude/skills/roblox-shorts/ (on Windows: %USERPROFILE%\.claude\skills\roblox-shorts). If that folder already exists, move the old one OUT of the skills folder first, to ~/.claude/skill-backups/roblox-shorts-<today's date> (a backup left inside ~/.claude/skills/ loads as a duplicate skill). Copy the whole folder, then run: chmod +x ~/.claude/skills/roblox-shorts/scripts/*.sh ~/.claude/skills/roblox-shorts/template/tools/*
+
+3. SET UP AND TEST. Run  bash ~/.claude/skills/roblox-shorts/scripts/setup.sh  until it prints "READY". If something is missing, install it the free, official way for my computer (Node.js LTS from nodejs.org or Homebrew; ffmpeg with Homebrew, winget or apt; Chrome from google.com/chrome). Ask me before any step that needs my password. Then run  bash ~/.claude/skills/roblox-shorts/scripts/selftest.sh  until it prints "SELFTEST PASSED", and look at the contact sheet it names yourself.
+
+4. SHOW ME. Open the test video (~/roblox-shorts/_selftest/renders/car.mp4) so I can see and hear it.
+
+5. ASK ME WHAT TO MAKE. Read ~/.claude/skills/roblox-shorts/SKILL.md and follow it. Ask me for the idea in ONE message with defaults: the "When ..." moment (it must be something almost every kid has lived, and one frame must show it), which family members react, and the twist. Write the beat table, show it to me on one screen and ask "Build it?". Then build it in ~/roblox-shorts/<short-name>/, look at every shot yourself, render the MP4 with sound, open it for me, and write 3 titles with #roblox #robloxanimation.
+
+Rules: keep everything $0 and local. Never generate images or video with AI yourself. Ask me before anything that needs my password. Don't change anything outside ~/.claude/skills/roblox-shorts, ~/.claude/skill-backups, ~/roblox-shorts, ~/.roblox-shorts and the free tools above. At the end, tell me how to start next time (just ask for it in any new Claude Code session) and remind me to start a new Claude Code session so the skill loads by itself.
+------------------------------------------------------------ to here
+
+AFTER INSTALLING (in a new session), TRY:
+- "Make me a Roblox short: when lil bro breaks the TV."
+- "Make a Roblox short: when granny finds your report card."
+- "Make 3 Roblox short ideas from what is working on the big Roblox channels this month."
