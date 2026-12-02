@@ -39,9 +39,19 @@ async function getBrowser() {
     return await chromium.launch();
   } catch (_) {}
   try {
-    const puppeteer = require("puppeteer-core");
+    let puppeteer;
+    try {
+      puppeteer = require("puppeteer-core");
+    } catch (_) {
+      puppeteer = require(path.join(process.env.HOME || "", ".cache/vea_node/node_modules/puppeteer-core"));
+    }
     const candidates = [
       process.env.CHROME_PATH,
+      "/usr/local/bin/google-chrome",
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser",
+      "/tmp/chromium",
       "C:/Program Files/Google/Chrome/Application/chrome.exe",
       "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
       "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -49,7 +59,19 @@ async function getBrowser() {
     ].filter(Boolean);
     const executablePath = candidates.find((p) => fs.existsSync(p));
     if (!executablePath) throw new Error("No Chrome/Edge found");
-    return await puppeteer.launch({ executablePath, headless: "new" });
+    return await puppeteer.launch({
+      executablePath,
+      headless: "new",
+      args: [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--allow-file-access-from-files",
+        "--enable-webgl",
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+      ],
+    });
   } catch (e) {
     console.error(
       "No headless browser available. Install one:\n  npm i puppeteer-core\n  npm i playwright && npx playwright install chromium\n" +
@@ -62,8 +84,14 @@ async function getBrowser() {
 (async () => {
   const browser = await getBrowser();
   const page = await browser.newPage();
+  await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
   await page.goto("file://" + absHtml.replace(/\\/g, "/"));
-  await page.waitForFunction("window.READY === true", { timeout: 15000 });
+  await page.waitForFunction("window.READY === true", { timeout: 30000 });
+  const dims = await page.evaluate(() => {
+    const c = document.querySelector("canvas");
+    return c ? { width: c.width || 1080, height: c.height || 1920 } : { width: 1080, height: 1920 };
+  });
+  await page.setViewport({ width: dims.width, height: dims.height, deviceScaleFactor: 1 });
   const total = Math.round(fps * dur);
   for (let i = 0; i < total; i++) {
     const t = i / fps;

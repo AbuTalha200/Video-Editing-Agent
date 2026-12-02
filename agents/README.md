@@ -14,5 +14,8 @@
 | 10 | Caption Agent | `agents/caption-agent` | 8 |
 | 11 | TTS Agent (optional) | `agents/tts-agent` | 2b |
 | 12 | Reviewer (optional) | `agents/reviewer` | 9 |
+| 13 | Retention & Pacing Critic | `agents/retention-pacing-critic` | 9a |
+| 14 | Visual Craft Inspector | `agents/visual-craft-inspector` | 9b |
+| 15 | Commercial Value Judge | `agents/commercial-value-judge` | 9c |
 
 Shared contracts live in `shared/`. Project template lives in `projects/_template/`.

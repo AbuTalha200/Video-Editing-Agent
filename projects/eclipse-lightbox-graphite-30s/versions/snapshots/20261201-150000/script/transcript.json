@@ -1,0 +1,79 @@
+{
+  "project": "eclipse-lightbox-graphite-30s",
+  "duration": 30.0,
+  "fps": 30,
+  "status": "provisional-pre-tts-sync",
+  "note": "Exact millisecond word onsets will be re-locked to synthesized audio waveform after TTS voice selection gate.",
+  "segments": [
+    {
+      "id": 1,
+      "scene": "scene-01",
+      "start": 0.12,
+      "end": 2.05,
+      "text": "Most great ideas die in two seconds."
+    },
+    {
+      "id": 2,
+      "scene": "scene-01",
+      "start": 2.18,
+      "end": 4.48,
+      "text": "Not because they're wrong—because every frame looks loud."
+    },
+    {
+      "id": 3,
+      "scene": "scene-02",
+      "start": 4.72,
+      "end": 9.18,
+      "text": "Your brain gives a stranger two seconds before your thumb moves on."
+    },
+    {
+      "id": 4,
+      "scene": "scene-03",
+      "start": 9.52,
+      "end": 11.44,
+      "text": "Creators spend six hours stacking random effects,"
+    },
+    {
+      "id": 5,
+      "scene": "scene-03",
+      "start": 11.58,
+      "end": 14.02,
+      "text": "when clarity only needs one anchor."
+    },
+    {
+      "id": 6,
+      "scene": "scene-04",
+      "start": 14.32,
+      "end": 16.45,
+      "text": "Strip the noise."
+    },
+    {
+      "id": 7,
+      "scene": "scene-04",
+      "start": 16.82,
+      "end": 19.24,
+      "text": "Pair one sharp image with one bold claim."
+    },
+    {
+      "id": 8,
+      "scene": "scene-05",
+      "start": 19.52,
+      "end": 22.48,
+      "text": "Three rules win the feed: hook fast, prove visually,"
+    },
+    {
+      "id": 9,
+      "scene": "scene-05",
+      "start": 22.68,
+      "end": 24.84,
+      "text": "and cut every wasted breath."
+    },
+    {
+      "id": 10,
+      "scene": "scene-06",
+      "start": 25.14,
+      "end": 28.05,
+      "text": "When nothing extra remains, your message becomes impossible to ignore."
+    }
+  ]
+}

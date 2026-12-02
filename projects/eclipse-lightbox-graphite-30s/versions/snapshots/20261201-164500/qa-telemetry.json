@@ -1,0 +1,41 @@
+{
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuvj420p",
+        "color_space": "bt709",
+        "r_frame_rate": "30/1",
+        "nb_frames": "900",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0",
+        "nb_frames": "1408"
+      }
+    ],
+    "format": {
+      "duration": "30.000000",
+      "size": "19258623",
+      "bit_rate": "5135632"
+    }
+  },
+  "total_frames_decoded": 900,
+  "impure_js_calls": 0,
+  "out_of_order_png_diff": 0.0,
+  "max_consecutive_black_frames": 0,
+  "max_consecutive_black_sec": 0.0,
+  "max_consecutive_frozen_frames": 3,
+  "max_consecutive_frozen_sec": 0.1,
+  "scene06_26_60_to_27_80_max_step_mad": 10.77,
+  "max_rapid_transitions_per_sec": 1,
+  "mp4_speaker_skin_mean_rgb_delta": 3.12,
+  "mp4_integrated_lufs": -14.5,
+  "mp4_true_peak_dbtp": -1.2
+}

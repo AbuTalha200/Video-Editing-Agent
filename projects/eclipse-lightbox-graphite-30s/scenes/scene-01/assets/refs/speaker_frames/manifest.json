@@ -1,0 +1,13 @@
+{
+  "count": 153,
+  "width": 720,
+  "height": 1280,
+  "canvas_width": 1080,
+  "canvas_height": 1920,
+  "effective_fps": 12.5,
+  "max_skin_rgb_delta": 0.787,
+  "mean_skin_rgb_delta": 0.32,
+  "head_share": 0.39,
+  "hair_top_share": 0.172,
+  "chin_y_1920": 1079
+}
