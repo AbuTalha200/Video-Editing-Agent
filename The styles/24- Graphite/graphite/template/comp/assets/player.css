@@ -1,0 +1,153 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("./fonts/PlusJakartaSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #0b0e14;
+  --surface: #141a24;
+  --text: #f4f6fa;
+  --muted: #9aa5b5;
+  --accent: #b8f36b;
+  --blue: #83b7ff;
+  --border: #2b3544;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  width: auto !important;
+  height: auto !important;
+  min-height: 100%;
+  margin: 0;
+  overflow: auto !important;
+  background: var(--canvas) !important;
+}
+body {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 64px);
+  background:
+    radial-gradient(ellipse 58% 55% at 72% 45%, rgba(131, 183, 255, .10), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 18% 90%, rgba(184, 243, 107, .055), transparent 68%),
+    var(--canvas) !important;
+}
+
+.preview-shell { width: min(1120px, 100%); margin: 0 auto; }
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.preview-header strong { color: var(--accent); font-weight: 700; }
+.film-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, .68fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+  padding: clamp(44px, 7vh, 80px) 0 44px;
+}
+.film-copy { max-width: 520px; }
+.film-eyebrow {
+  margin: 0 0 18px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.film-copy h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.film-copy h1 span { color: var(--accent); }
+.film-summary {
+  max-width: 39ch;
+  margin: 22px 0 30px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+.film-meta { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.film-meta li {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(20, 26, 36, .72);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.player-card {
+  width: min(100%, 390px);
+  justify-self: center;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(154, 165, 181, .22);
+  border-radius: 28px;
+  background: linear-gradient(150deg, rgba(255,255,255,.06), transparent 45%), var(--surface);
+  box-shadow: 0 28px 90px rgba(0,0,0,.42), 0 0 60px rgba(131,183,255,.08);
+}
+.player-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  background: #080a0e;
+  object-fit: contain;
+}
+.preview-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; }
+.preview-actions span { color: var(--muted); font-size: 12px; }
+.preview-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #10150b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.preview-actions a:hover { transform: translateY(-2px); background: #c9ff82; }
+.preview-actions a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.preview-note {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.preview-note strong { color: var(--text); font-weight: 650; }
+
+@media (max-width: 760px) {
+  body { padding: 22px; }
+  .preview-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .film-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; }
+  .film-copy h1 { max-width: 12ch; }
+  .player-card { width: min(82vw, 390px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-actions a { transition: none; }
+}

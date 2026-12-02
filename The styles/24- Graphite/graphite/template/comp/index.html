@@ -2,12 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, height=1920" />
-<title>Graphite</title>
-<script src="assets/vendor/gsap.min.js"></script>
-<script type="importmap">
-{ "imports": { "three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/jsm/" } }
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Google Antigravity — Agent-First Development</title>
 <style>
 @font-face { font-family: 'PJS'; src: url('assets/fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; }
 @font-face { font-family: 'Kaushan'; src: url('assets/fonts/KaushanScript.woff2') format('woff2'); font-weight: 400; }
@@ -42,14 +38,39 @@ html, body { overflow: hidden; background: #000; }
 #glwrap { position: absolute; z-index: 20; display: none; pointer-events: none; }
 #gl { display: block; }
 </style>
+<link rel="stylesheet" href="assets/player.css" />
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29.2" data-width="1080" data-height="1920">
-  <video id="talk" class="clip talk" src="assets/talk_v.mp4" data-start="0" data-duration="27.367" data-track-index="1" muted playsinline></video>
-  <div id="cards"></div>
-  <div id="glwrap"><canvas id="gl"></canvas></div>
-  <div id="caps"></div>
+<div class="preview-shell">
+  <header class="preview-header">
+    <strong>ANTIGRAVITY / MOTION FILM</strong>
+    <span>30 seconds · 60 fps · 9:16</span>
+  </header>
+  <main class="film-grid">
+    <section class="film-copy" aria-labelledby="film-title">
+      <p class="film-eyebrow">AGENT-FIRST DEVELOPMENT</p>
+      <h1 id="film-title">Google <span>Antigravity</span></h1>
+      <p class="film-summary">A source-grounded product story, told through original kinetic interface motion.</p>
+      <ul class="film-meta" aria-label="Video specifications">
+        <li>1080 × 1920</li>
+        <li>60 fps</li>
+        <li>30 seconds</li>
+      </ul>
+      <p class="preview-note"><strong>Original visuals and score.</strong> On-screen text is burned into the picture; an English subtitle track is available in the player.</p>
+    </section>
+    <section class="player-card" aria-label="Final film player">
+      <video controls playsinline preload="metadata" poster="assets/antigravity-poster.jpg" aria-label="Google Antigravity — Agent-First Development, 30-second motion film">
+        <source src="assets/antigravity-final.mp4" type="video/mp4">
+        <track kind="subtitles" src="assets/antigravity-final.vtt" srclang="en" label="English">
+        Your browser does not support video playback.
+      </video>
+      <div class="preview-actions">
+        <span>H.264 · AAC</span>
+        <a href="assets/antigravity-final.mp4" download="antigravity-kinetic-ui-30s.mp4">Download MP4</a>
+      </div>
+    </section>
+  </main>
+  <footer class="preview-note"><strong>Creative note:</strong> mock interfaces are illustrative, not product screenshots or claims about task results.</footer>
 </div>
-<script type="module" src="assets/graphite.js"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  background: #0b0e14;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* { box-sizing: border-box; }
+html, body, main { width: 1080px; height: 1920px; margin: 0; overflow: hidden; background: #0b0e14; }
+canvas { display: block; width: 1080px; height: 1920px; }

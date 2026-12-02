@@ -1,0 +1,2 @@
+Selected: B — Kinetic UI (recommended)
+Reason: An outcome-first prompt composer keeps the user's direction legible and avoids suggesting a real screenshot. Final-render instruction delegated the variant choice; the Reviewer role will assess the finished pass.
