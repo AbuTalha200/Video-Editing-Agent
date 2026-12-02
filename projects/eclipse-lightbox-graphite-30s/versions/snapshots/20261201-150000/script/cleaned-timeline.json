@@ -1,0 +1,23 @@
+{
+  "source": "assets/footage/pexels-8048256-man-talking-16x9.mp4",
+  "source_fps": 25,
+  "target_fps": 30,
+  "silence_threshold_db": -35,
+  "min_silence_sec": 0.6,
+  "handle_ms": 100,
+  "note": "Base footage is silent Pexels studio take (documented in assets/footage/SOURCES.md); visual dead-space trims applied with 100ms handles; speech cadence driven by studio narration.",
+  "cuts": [
+    { "start": 0.0, "end": 0.2, "reason": "pre-speech settling frame" },
+    { "start": 4.8, "end": 5.1, "reason": "gesture reset dead space" },
+    { "start": 7.2, "end": 7.5, "reason": "off-axis head pause" },
+    { "start": 13.1, "end": 13.28, "reason": "tail blink trim" }
+  ],
+  "keep": [
+    { "start": 0.2, "end": 4.8, "mapped_timeline": [0.0, 4.6], "role": "Scene 01 speaker base + behind-head matte" },
+    { "start": 5.1, "end": 7.2, "mapped_timeline": [9.4, 11.5], "role": "Scene 03a Graphite speaker setup" },
+    { "start": 7.5, "end": 10.7, "mapped_timeline": [19.4, 22.6], "role": "Scene 05a Lightbox glass card speaker" },
+    { "start": 10.7, "end": 13.1, "mapped_timeline": [25.0, 30.0], "role": "Scene 06 Eclipse speaker cutout + 2.0s subtle hold" }
+  ],
+  "duration_source_kept": 12.3,
+  "duration_after_with_graphics": 30.0
+}

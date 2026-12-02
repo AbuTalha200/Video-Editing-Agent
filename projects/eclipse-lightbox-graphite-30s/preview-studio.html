@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eclipse × Lightbox × Graphite — Master Preview Studio & Direct Prompt Console</title>
+<style>
+  @font-face { font-family: 'InterTight'; src: url('./scenes/scene-01/assets/refs/kit/fonts/InterTight-Var.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'InstrumentSerifItalic'; src: url('./scenes/scene-01/assets/refs/kit/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: block; }
+  @font-face { font-family: 'PlusJakartaSans'; src: url('./scenes/scene-01/assets/refs/kit/fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+  @font-face { font-family: 'KaushanScript'; src: url('./scenes/scene-01/assets/refs/kit/fonts/KaushanScript.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'CaveatBrush'; src: url('./scenes/scene-01/assets/refs/kit/fonts/CaveatBrush.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'InterVar'; src: url('./scenes/scene-01/assets/refs/kit/fonts/Inter-Var.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #090a0e; color: #f3f4f6;
+    font-family: 'InterVar', system-ui, -apple-system, sans-serif;
+    display: grid; grid-template-columns: 430px 1fr; min-height: 100vh;
+  }
+  @media (max-width: 960px) { body { grid-template-columns: 1fr; } }
+
+  .stage-col {
+    background: #06070a; border-right: 1px solid #1e212b;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  @media (max-width: 960px) { .stage-col { position: static; height: auto; } }
+
+  .mode-tabs {
+    display: flex; gap: 6px; width: min(364px, 90vw); margin-bottom: 10px;
+    background: #12141b; padding: 4px; border-radius: 10px; border: 1px solid #242836;
+  }
+  .mode-tab {
+    flex: 1; border: 0; background: transparent; color: #9ca3af;
+    font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 7px; cursor: pointer;
+  }
+  .mode-tab.active { background: #e62620; color: #fff; }
+
+  .phone-frame {
+    width: min(352px, 88vw); aspect-ratio: 9 / 16;
+    border-radius: 22px; overflow: hidden;
+    border: 2px solid #282c38; box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+    background: #000; position: relative;
+  }
+  #mp4Video, #stage { width: 100%; height: 100%; display: block; object-fit: cover; }
+  #stage { display: none; }
+
+  .transport {
+    width: min(364px, 90vw); margin-top: 12px;
+    background: #13151d; border: 1px solid #252936; border-radius: 14px; padding: 11px 13px;
+  }
+  .transport-row { display: flex; align-items: center; gap: 8px; }
+  button.primary {
+    background: #e62620; color: #fff; border: 0; border-radius: 8px;
+    padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 12.5px; white-space: nowrap;
+  }
+  button.primary:hover { background: #ff312b; }
+  button.ghost {
+    background: #1c202c; color: #e5e7eb; border: 1px solid #2f3546;
+    border-radius: 7px; padding: 6px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  button.ghost:hover { border-color: #e62620; color: #fff; }
+  input[type=range] { flex: 1; accent-color: #e62620; }
+
+  .jump-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px;
+  }
+  .jump-chip {
+    background: #191c26; color: #cbd5e1; border: 1px solid #292e3d;
+    border-radius: 6px; padding: 3px 7px; font-size: 10.5px; cursor: pointer;
+  }
+  .jump-chip:hover { border-color: #e62620; color: #fff; }
+
+  .panel-col { padding: 20px 28px 40px; overflow-y: auto; max-height: 100vh; }
+  @media (max-width: 960px) { .panel-col { max-height: none; } }
+
+  .top-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #1e222d;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px 0; }
+  .sub { color: #9ca3af; font-size: 12.5px; }
+
+  .prompt-card {
+    background: linear-gradient(145deg, #171318 0%, #12151e 100%);
+    border: 1.5px solid rgba(230, 38, 32, 0.55);
+    box-shadow: 0 12px 34px rgba(230, 38, 32, 0.10);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 18px;
+  }
+  .prompt-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .prompt-head h2 {
+    margin: 0; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #ff7a75;
+  }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .preset-btn {
+    background: #1d202b; color: #e5e7eb; border: 1px solid #323748;
+    border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .preset-btn.active, .preset-btn:hover { background: rgba(230,38,32,0.20); border-color: #e62620; color: #fff; }
+  #directPromptBox {
+    width: 100%; min-height: 82px; resize: vertical;
+    background: #0b0d12; color: #f8fafc; border: 1px solid #2d3242;
+    border-radius: 9px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; line-height: 1.5;
+  }
+  .copy-big-btn {
+    background: #e62620; color: #fff; border: 0; border-radius: 9px;
+    padding: 9px 16px; font-weight: 800; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: 0 6px 18px rgba(230,38,32,0.35);
+  }
+  .copy-big-btn.copied { background: #16a34a; box-shadow: 0 6px 18px rgba(22,163,74,0.35); }
+
+  .section { background: #12141c; border: 1px solid #222633; border-radius: 14px; padding: 15px 18px; margin-bottom: 15px; }
+  .section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #d1d5db; margin: 0 0 11px 0; }
+
+  .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .audit-box { background: #0d0f15; border: 1px solid #242938; border-radius: 10px; padding: 11px 12px; }
+  .audit-box .k { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.04em; }
+  .audit-box .v { font-size: 19px; font-weight: 800; color: #fff; margin: 4px 0 2px; }
+  .audit-box .s { font-size: 11.5px; color: #4ade80; font-weight: 600; }
+
+  .scene-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid #1d212c; font-size: 13px;
+  }
+  .scene-row:last-child { border-bottom: 0; }
+  .pills { display: flex; gap: 6px; align-items: center; }
+  .pill {
+    background: #1b1e28; color: #9ca3af; border: 1px solid #2c3140;
+    border-radius: 7px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-weight: 700;
+  }
+  .pill.active { background: #e62620; color: #fff; border-color: #e62620; }
+  .cmp-link { color: #9ca3af; font-size: 11.5px; margin-left: 6px; text-decoration: underline; }
+  select {
+    width: 100%; background: #191c25; color: #fff; border: 1px solid #2d3242;
+    border-radius: 8px; padding: 9px 12px; font-size: 13px;
+  }
+  .badge-ok {
+    display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px;
+    background: rgba(34,197,94,0.16); color: #4ade80; font-weight: 700; margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="stage-col">
+    <div class="badge-ok" id="loadBadge">✓ Master MP4 Ready (1080×1920 · 30.00s · V3 All 6 Scenes)</div>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" id="tabMp4">Mastered MP4 Cut</button>
+      <button class="mode-tab" id="tabLive">Interactive Variant Canvas</button>
+    </div>
+
+    <div class="phone-frame">
+      <video id="mp4Video" src="./render/output/eclipse-lightbox-graphite-30s.mp4?v=pass2" playsinline preload="auto"></video>
+      <canvas id="stage" width="1080" height="1920"></canvas>
+    </div>
+
+    <div class="transport">
+      <div class="transport-row">
+        <button class="primary" id="playBtn">Play 30s</button>
+        <button class="ghost" id="prevFrameBtn" title="Step -1 frame (-0.033s)">-1f</button>
+        <button class="ghost" id="nextFrameBtn" title="Step +1 frame (+0.033s)">+1f</button>
+        <input id="scrub" type="range" min="0" max="30" step="0.0333" value="0" />
+        <span id="timeTxt" style="font-size:12px;font-variant-numeric:tabular-nums;min-width:44px;text-align:right;">0.00s</span>
+      </div>
+      <div class="jump-chips">
+        <button class="jump-chip" data-t="0.00">0.0s Hook</button>
+        <button class="jump-chip" data-t="1.90">1.9s "TWO"</button>
+        <button class="jump-chip" data-t="6.15">6.1s Stopwatch</button>
+        <button class="jump-chip" data-t="13.20">13.2s 3D Clock</button>
+        <button class="jump-chip" data-t="15.65">15.6s Bulb</button>
+        <button class="jump-chip" data-t="16.85">16.8s Reel</button>
+        <button class="jump-chip" data-t="20.10">20.1s Glass</button>
+        <button class="jump-chip" data-t="26.60">26.6s–27.8s Verified</button>
+        <button class="jump-chip" data-t="28.75">28.8s Corona</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="ghost" id="flagTimeBtn" style="flex:1;">🚩 Flag Current Timestamp in Prompt</button>
+        <a href="./render/output/eclipse-lightbox-graphite-30s.mp4" download="eclipse-lightbox-graphite-30s.mp4" style="text-decoration:none;">
+          <button class="ghost" type="button">⬇ MP4 (18.4 MB)</button>
+        </a>
+      </div>
+    </div>
+
+    <audio id="voAudio" src="./audio/voiceover.mp3" preload="auto"></audio>
+    <audio id="bgAudio" src="./music/tracks/01-obsidian-pulse.mp3" preload="auto" loop></audio>
+  </div>
+
+  <div class="panel-col">
+    <div class="top-header">
+      <div>
+        <h1>Eclipse × Lightbox × Graphite — 30s Master Studio</h1>
+        <div class="sub">User Locked Selection: <strong>V3 Across All 6 Scenes</strong> · Mastered <code>-14.5 LUFS / -1.2 dBTP</code> · Glitch Fix Verified (`26.60s–27.80s`)</div>
+      </div>
+      <button class="copy-big-btn" id="headerCopyBtn">⚡ Copy Direct Prompt</button>
+    </div>
+
+    <!-- ALWAYS-ON DIRECT PROMPT GENERATOR -->
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <h2>⚡ Direct Prompt Generator (1-Click Copy to Chat)</h2>
+        <button class="copy-big-btn" id="cardCopyBtn">📋 Copy Direct Prompt</button>
+      </div>
+      <div class="preset-row" id="presetRow">
+        <button class="preset-btn active" data-preset="render">Lock Current Variants & Render MP4</button>
+        <button class="preset-btn" data-preset="timestamp">Fix / Polish Around Current Timestamp</button>
+        <button class="preset-btn" data-preset="swap">Update Scene Variant / Music Picks</button>
+        <button class="preset-btn" data-preset="captions">Adjust Pacing / Captions / Audio</button>
+        <button class="preset-btn" data-preset="audit">Re-Run Independent $30–$50 Sub-Agent Audit</button>
+      </div>
+      <textarea id="directPromptBox" spellcheck="false"></textarea>
+      <div style="font-size:11.5px;color:#9ca3af;margin-top:7px;">
+        Tip: Switch any scene pill (`V1 / V2 / V3`), scrub the player, or click <strong>🚩 Flag Current Timestamp</strong> — the Direct Prompt updates automatically, and you can also edit it before copying.
+      </div>
+    </div>
+
+    <!-- INDEPENDENT SUB-AGENT VALUATION SUMMARY -->
+    <div class="section">
+      <h2>Phase 9 — Independent Sub-Agent Audits (Pass 2 Verified MP4)</h2>
+      <div class="audit-grid">
+        <div class="audit-box">
+          <div class="k">QA Reviewer</div>
+          <div class="v">8 / 8 PASS</div>
+          <div class="s">Verdict: ready (-14.5 LUFS, -1.2 dBTP)</div>
+        </div>
+        <div class="audit-box">
+          <div class="k">Retention & Pacing Critic</div>
+          <div class="v">91 / 100</div>
+          <div class="s">high-retention-ready (0.10s max hold)</div>
+        </div>
+        <div class="audit-box">
+          <div class="k">Visual Craft Inspector</div>
+          <div class="v">90 / 100</div>
+          <div class="s">craft-approved (0.0 diff, RGB Δ 3.12)</div>
+        </div>
+        <div class="audit-box">
+          <div class="k">Commercial Value Judge</div>
+          <div class="v">$42–$48</div>
+          <div class="s">90 / 100 · worth-30-to-50 confirmed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Phase 5 — Scene Variants (User Choice: V3 Locked Across All 6 Scenes)</h2>
+      <div id="sceneList"></div>
+    </div>
+
+    <div class="section">
+      <h2>Phase 6 — Background Music Selection (5 Original CC0 Studio Beds)</h2>
+      <select id="musicSelect">
+        <option value="./music/tracks/01-obsidian-pulse.mp3" data-name="#1 Obsidian Pulse (84 BPM)" selected>#1 Obsidian Pulse (84 BPM, -19.6 LUFS) — Selected Master Bed</option>
+        <option value="./music/tracks/02-studio-spotlight.mp3" data-name="#2 Studio Spotlight (92 BPM)">#2 Studio Spotlight (92 BPM, -18.5 LUFS) — Architectural Plucks</option>
+        <option value="./music/tracks/03-monochrome-grid.mp3" data-name="#3 Monochrome Grid (100 BPM)">#3 Monochrome Grid (100 BPM, -19.3 LUFS) — Kinetic Electronic</option>
+        <option value="./music/tracks/04-corona-drone.mp3" data-name="#4 Corona Drone (72 BPM)">#4 Corona Drone (72 BPM, -19.2 LUFS) — Dark Ambient</option>
+        <option value="./music/tracks/05-velvet-precision.mp3" data-name="#5 Velvet Precision (88 BPM)">#5 Velvet Precision (88 BPM, -20.5 LUFS) — Warm Rhodes</option>
+      </select>
+    </div>
+  </div>
+
+<script src="./scenes/scene-01/assets/refs/kit/vendor/three.global.js"></script>
+<script src="./scenes/scene-01/assets/refs/kit/design.js"></script>
+<script src="./scenes/scene-01/assets/refs/kit/shots.js"></script>
+<script src="./scenes/scene-01/assets/refs/kit/scenes_library.js"></script>
+<script>
+(function () {
+  const D = window.VH_DESIGN;
+  const S = window.VH_SHOTS;
+  const LIB = window.VH_SCENE_LIBRARY;
+  const DUR = 30.0;
+
+  const mp4Video = document.getElementById("mp4Video");
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const tabMp4 = document.getElementById("tabMp4");
+  const tabLive = document.getElementById("tabLive");
+  const playBtn = document.getElementById("playBtn");
+  const prevFrameBtn = document.getElementById("prevFrameBtn");
+  const nextFrameBtn = document.getElementById("nextFrameBtn");
+  const scrub = document.getElementById("scrub");
+  const timeTxt = document.getElementById("timeTxt");
+  const flagTimeBtn = document.getElementById("flagTimeBtn");
+  const loadBadge = document.getElementById("loadBadge");
+  const voAudio = document.getElementById("voAudio");
+  const bgAudio = document.getElementById("bgAudio");
+  const musicSelect = document.getElementById("musicSelect");
+  const sceneList = document.getElementById("sceneList");
+  const promptBox = document.getElementById("directPromptBox");
+  const headerCopyBtn = document.getElementById("headerCopyBtn");
+  const cardCopyBtn = document.getElementById("cardCopyBtn");
+
+  const picks = {
+    "scene-01": "v3",
+    "scene-02": "v3",
+    "scene-03": "v3",
+    "scene-04": "v3",
+    "scene-05": "v3",
+    "scene-06": "v3",
+  };
+
+  const labels = {
+    "scene-01": "01 · Hook (0.00–6.12s)",
+    "scene-02": "02 · 3D Stopwatch (6.12–9.60s)",
+    "scene-03": "03 · Over-Edit / 3D Clock (9.60–15.56s)",
+    "scene-04": "04 · Dual Moving Posters (15.56–19.78s)",
+    "scene-05": "05 · Glass Card & 3D Tiles (19.78–25.18s)",
+    "scene-06": "06 · Eclipse Corona Finale (25.18–30.00s)",
+  };
+
+  let mode = "mp4"; // "mp4" | "live"
+  let liveReady = false;
+  let livePlaying = false;
+  let tCurrent = 0.0;
+  let currentPreset = "render";
+
+  function activeSceneAt(time) {
+    for (const sr of D.sceneRanges) {
+      if (time >= sr.t0 && time < sr.t1) return sr.id;
+    }
+    return "scene-06";
+  }
+
+  function picksSummary() {
+    const vals = Object.values(picks);
+    if (vals.every((v) => v === vals[0])) {
+      return `all six scenes ${vals[0].toUpperCase()} (${Object.entries(picks).map(([k, v]) => k + ":" + v).join(", ")})`;
+    }
+    return Object.entries(picks).map(([k, v]) => `${k}=${v.toUpperCase()}`).join(", ");
+  }
+
+  function musicLabel() {
+    const opt = musicSelect.options[musicSelect.selectedIndex];
+    return (opt && opt.getAttribute("data-name")) || "#1 Obsidian Pulse";
+  }
+
+  function updateDirectPrompt() {
+    const t0 = Math.max(0, tCurrent).toFixed(2);
+    const t1 = Math.min(DUR, tCurrent + 1.2).toFixed(2);
+    const sc = activeSceneAt(tCurrent);
+    const summary = picksSummary();
+    const mus = musicLabel();
+
+    if (currentPreset === "render") {
+      promptBox.value = `Use ${summary} with music ${mus}, update selected.txt and STATE.md, render the full 1080x1920 30fps MP4, and run QA checks.`;
+    } else if (currentPreset === "timestamp") {
+      promptBox.value = `Keep ${summary}, inspect ${sc} (${picks[sc].toUpperCase()}) around ${t0}s–${t1}s for any visual/motion/caption issue, fix it in shots.js/scenes_library.js, and re-render the video.`;
+    } else if (currentPreset === "swap") {
+      promptBox.value = `Update the project selection to ${summary} and music track ${mus}, sync render/film/film.js and preview-studio.html, and re-render eclipse-lightbox-graphite-30s.mp4.`;
+    } else if (currentPreset === "captions") {
+      promptBox.value = `With ${summary} and ${mus}, refine the caption/motion timing around ${t0}s (${sc}), keep audio mastered at -14 LUFS (<= -1.0 dBTP), and re-render the MP4.`;
+    } else if (currentPreset === "audit") {
+      promptBox.value = `Run all independent review sub-agents (reviewer, retention-pacing-critic, visual-craft-inspector, commercial-value-judge) on the rendered MP4 (${summary}) and report their objective $30–$50 valuation verdict.`;
+    }
+  }
+
+  function copyPrompt(btn) {
+    const text = promptBox.value;
+    const flash = () => {
+      [headerCopyBtn, cardCopyBtn].forEach((b) => {
+        const orig = b.dataset.orig || b.textContent;
+        b.dataset.orig = orig;
+        b.textContent = "✓ Copied Direct Prompt!";
+        b.classList.add("copied");
+        setTimeout(() => {
+          b.textContent = orig;
+          b.classList.remove("copied");
+        }, 1800);
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(flash).catch(() => {
+        promptBox.focus();
+        promptBox.select();
+        document.execCommand("copy");
+        flash();
+      });
+    } else {
+      promptBox.focus();
+      promptBox.select();
+      document.execCommand("copy");
+      flash();
+    }
+  }
+
+  headerCopyBtn.addEventListener("click", () => copyPrompt(headerCopyBtn));
+  cardCopyBtn.addEventListener("click", () => copyPrompt(cardCopyBtn));
+
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentPreset = btn.getAttribute("data-preset");
+      updateDirectPrompt();
+    });
+  });
+
+  flagTimeBtn.addEventListener("click", () => {
+    currentPreset = "timestamp";
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-preset") === "timestamp");
+    });
+    updateDirectPrompt();
+    promptBox.focus();
+  });
+
+  // Build Scene Variant Selector Rows
+  Object.keys(picks).forEach((scId) => {
+    const row = document.createElement("div");
+    row.className = "scene-row";
+    const left = document.createElement("span");
+    left.textContent = labels[scId];
+    const right = document.createElement("div");
+    right.className = "pills";
+    ["v1", "v2", "v3"].forEach((vid) => {
+      const b = document.createElement("button");
+      b.className = "pill" + (picks[scId] === vid ? " active" : "");
+      b.textContent = vid.toUpperCase() + (vid === "v3" ? " ✓" : "");
+      b.onclick = () => {
+        picks[scId] = vid;
+        Array.from(right.querySelectorAll(".pill")).forEach((el) => el.classList.remove("active"));
+        b.classList.add("active");
+        const sr = D.sceneRanges.find((s) => s.id === scId);
+        if (sr) seekTo(sr.t0 + 0.45);
+        if (vid !== "v3" && mode === "mp4") switchMode("live");
+        if (currentPreset === "render") currentPreset = "swap";
+        updateDirectPrompt();
+        if (mode === "live" && liveReady) window.renderOut(tCurrent);
+      };
+      right.appendChild(b);
+    });
+    const link = document.createElement("a");
+    link.className = "cmp-link";
+    link.href = `./scenes/${scId}/preview.html`;
+    link.target = "_blank";
+    link.textContent = "3-up ↗";
+    right.appendChild(link);
+    row.appendChild(left);
+    row.appendChild(right);
+    sceneList.appendChild(row);
+  });
+
+  window.VH_SCENES = D.sceneRanges.map((s) => ({ name: s.id, t0: s.t0, t1: s.t1 }));
+  window.READY = false;
+
+  window.renderOut = function renderOut(t) {
+    const time = D.clamp(Number(t) || 0, 0, DUR - 0.001);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.filter = "none";
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, 1080, 1920);
+    const scId = activeSceneAt(time);
+    LIB[scId][picks[scId]](ctx, time);
+  };
+
+  function syncUiTime(t) {
+    tCurrent = D.clamp(t, 0, DUR);
+    scrub.value = tCurrent.toFixed(3);
+    timeTxt.textContent = tCurrent.toFixed(2) + "s";
+    if (currentPreset === "timestamp") updateDirectPrompt();
+  }
+
+  function seekTo(t) {
+    const target = D.clamp(t, 0, DUR - 0.01);
+    if (mode === "mp4") {
+      mp4Video.currentTime = target;
+      syncUiTime(target);
+    } else {
+      voAudio.currentTime = target;
+      bgAudio.currentTime = target % (bgAudio.duration || 30);
+      syncUiTime(target);
+      if (liveReady) window.renderOut(target);
+    }
+  }
+
+  function switchMode(nextMode) {
+    mode = nextMode;
+    tabMp4.classList.toggle("active", mode === "mp4");
+    tabLive.classList.toggle("active", mode === "live");
+    if (mode === "mp4") {
+      livePlaying = false;
+      voAudio.pause();
+      bgAudio.pause();
+      canvas.style.display = "none";
+      mp4Video.style.display = "block";
+      mp4Video.currentTime = tCurrent;
+      playBtn.textContent = mp4Video.paused ? "Play 30s" : "Pause";
+    } else {
+      mp4Video.pause();
+      mp4Video.style.display = "none";
+      canvas.style.display = "block";
+      playBtn.textContent = "Play Live";
+      if (liveReady) window.renderOut(tCurrent);
+    }
+  }
+
+  tabMp4.onclick = () => switchMode("mp4");
+  tabLive.onclick = () => switchMode("live");
+
+  mp4Video.addEventListener("timeupdate", () => {
+    if (mode === "mp4") syncUiTime(mp4Video.currentTime);
+  });
+  mp4Video.addEventListener("ended", () => {
+    playBtn.textContent = "Replay 30s";
+  });
+
+  playBtn.onclick = () => {
+    if (mode === "mp4") {
+      if (mp4Video.paused) {
+        if (mp4Video.currentTime >= 29.95) mp4Video.currentTime = 0;
+        mp4Video.play();
+        playBtn.textContent = "Pause";
+      } else {
+        mp4Video.pause();
+        playBtn.textContent = "Play 30s";
+      }
+    } else {
+      if (!liveReady) return;
+      if (!livePlaying) {
+        if (tCurrent >= 29.9) tCurrent = 0;
+        voAudio.currentTime = tCurrent;
+        bgAudio.volume = 0.24;
+        bgAudio.currentTime = tCurrent % (bgAudio.duration || 30);
+        voAudio.play().catch(() => {});
+        bgAudio.play().catch(() => {});
+        livePlaying = true;
+        playBtn.textContent = "Pause";
+        requestAnimationFrame(liveTick);
+      } else {
+        livePlaying = false;
+        voAudio.pause();
+        bgAudio.pause();
+        playBtn.textContent = "Play Live";
+      }
+    }
+  };
+
+  function liveTick() {
+    if (!livePlaying || mode !== "live") return;
+    const nextT = !voAudio.paused ? voAudio.currentTime : tCurrent + 1 / 30;
+    if (nextT >= DUR) {
+      livePlaying = false;
+      voAudio.pause();
+      bgAudio.pause();
+      playBtn.textContent = "Replay Live";
+      syncUiTime(0);
+      window.renderOut(0);
+      return;
+    }
+    syncUiTime(nextT);
+    window.renderOut(nextT);
+    requestAnimationFrame(liveTick);
+  }
+
+  prevFrameBtn.onclick = () => {
+    mp4Video.pause();
+    livePlaying = false;
+    voAudio.pause();
+    bgAudio.pause();
+    playBtn.textContent = mode === "mp4" ? "Play 30s" : "Play Live";
+    seekTo(tCurrent - 1 / 30);
+  };
+  nextFrameBtn.onclick = () => {
+    mp4Video.pause();
+    livePlaying = false;
+    voAudio.pause();
+    bgAudio.pause();
+    playBtn.textContent = mode === "mp4" ? "Play 30s" : "Play Live";
+    seekTo(tCurrent + 1 / 30);
+  };
+
+  scrub.oninput = () => {
+    mp4Video.pause();
+    livePlaying = false;
+    voAudio.pause();
+    bgAudio.pause();
+    playBtn.textContent = mode === "mp4" ? "Play 30s" : "Play Live";
+    seekTo(Number(scrub.value));
+  };
+
+  document.querySelectorAll(".jump-chip").forEach((chip) => {
+    chip.onclick = () => seekTo(Number(chip.getAttribute("data-t")));
+  });
+
+  musicSelect.onchange = () => {
+    bgAudio.src = musicSelect.value;
+    if (currentPreset === "render") currentPreset = "swap";
+    updateDirectPrompt();
+  };
+
+  updateDirectPrompt();
+
+  // Preload live canvas assets in background so Interactive Canvas tab is also instant!
+  S.preloadAssets("./scenes/scene-01/assets/refs", [0, 126]).then(() => {
+    liveReady = true;
+    window.renderOut(0.35);
+    window.READY = true;
+    loadBadge.textContent = "✓ Master MP4 + Live Canvas Studio Ready (V3 All 6 Scenes)";
+  });
+})();
+</script>
+</body>
+</html>

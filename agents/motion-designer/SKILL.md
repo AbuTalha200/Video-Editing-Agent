@@ -44,7 +44,9 @@ Keep each variant self-contained so it opens in a browser with no server (or a t
 Tell the user how to open the variants (local paths or a static server). Provide a single compare page when useful:
 ```
 scenes/scene-NN/preview.html   # 3 iframes side by side
+preview-studio.html            # unified project preview studio
 ```
+**Direct Prompt Button Rule (Mandatory):** Every `preview.html` and `preview-studio.html` page MUST include a visible **"Copy Direct Prompt"** button and live prompt generator (using `navigator.clipboard.writeText` with a `textarea.select(); document.execCommand('copy')` iframe fallback) that builds a ready-to-paste direct prompt reflecting the user's currently selected variants (`scene-01..NN`), music selection, current playhead timestamp (`Flag Timestamp`), and action preset (e.g., lock picks & render, fix a timestamp window, or request a revision).
 Optionally use VideoHub live preview if available.
 
 ## Step 5 — Recommend and wait

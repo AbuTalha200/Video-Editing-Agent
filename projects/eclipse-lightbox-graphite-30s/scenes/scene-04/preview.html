@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>04 · Dual Eclipse Posters — 3-Variant Compare & Direct Prompt</title>
+<style>
+  body { margin: 0; background: #090a0e; color: #f3f4f6; font-family: system-ui, sans-serif; padding: 18px 22px; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .prompt-bar {
+    background: #14161f; border: 1px solid rgba(230,38,32,0.55); border-radius: 11px;
+    padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+  }
+  #pInput {
+    flex: 1; min-width: 260px; background: #0b0d12; color: #fff; border: 1px solid #2d3242;
+    border-radius: 7px; padding: 8px 10px; font-family: monospace; font-size: 12.5px;
+  }
+  .copy-btn {
+    background: #e62620; color: #fff; border: 0; border-radius: 8px;
+    padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 12.5px;
+  }
+  .copy-btn.ok { background: #16a34a; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #12141c; border: 1px solid #252938; border-radius: 14px; padding: 12px; }
+  .card.chosen { border-color: #e62620; box-shadow: 0 0 0 1px #e62620; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+  .frame-wrap { width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 10px; background: #000; position: relative; }
+  iframe { width: 1080px; height: 1920px; border: 0; transform-origin: top left; position: absolute; top: 0; left: 0; }
+  .mini-btn { background: #1e2230; color: #e5e7eb; border: 1px solid #32384c; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; }
+  .mini-btn:hover { border-color: #e62620; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <strong style="font-size:17px;">04 · Dual Eclipse Posters</strong>
+      <span style="color:#9ca3af;font-size:13px;margin-left:8px;">(15.56s – 19.78s) · User Selected: <strong style="color:#ff6b66;">V3 ✓</strong></span>
+    </div>
+    <a href="../../preview-studio.html" style="color:#93c5fd;font-size:13px;">← Back to Master Preview Studio</a>
+  </div>
+
+  <div class="prompt-bar">
+    <span style="font-size:12px;font-weight:700;color:#ff7a75;">⚡ DIRECT PROMPT:</span>
+    <input id="pInput" value="Use V3 for scene-04 (15.56s–19.78s), update selected.txt and render/film/film.js, and render the final 1080x1920 MP4." />
+    <button class="copy-btn" id="copyBtn">Copy Direct Prompt</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-head"><span>V1 — Clean / Editorial</span><button class="mini-btn" onclick="pickV('v1')">Use V1 Prompt</button></div>
+      <div class="frame-wrap"><iframe src="./variants/v1/index.html"></iframe></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>V2 — Bold / Kinetic</span><button class="mini-btn" onclick="pickV('v2')">Use V2 Prompt</button></div>
+      <div class="frame-wrap"><iframe src="./variants/v2/index.html"></iframe></div>
+    </div>
+    <div class="card chosen">
+      <div class="card-head"><span>V3 — Dimensional (User Selected ✓)</span><button class="mini-btn" onclick="pickV('v3')">Use V3 Prompt</button></div>
+      <div class="frame-wrap"><iframe src="./variants/v3/index.html"></iframe></div>
+    </div>
+  </div>
+
+<script>
+  function fitFrames() {
+    document.querySelectorAll('.frame-wrap').forEach((w) => {
+      const s = w.clientWidth / 1080;
+      const f = w.querySelector('iframe');
+      if (f) f.style.transform = `scale(${s})`;
+    });
+  }
+  window.addEventListener('resize', fitFrames);
+  window.addEventListener('DOMContentLoaded', fitFrames);
+
+  function pickV(v) {
+    document.getElementById('pInput').value = `Switch scene-04 (15.56s–19.78s) to ${v.toUpperCase()}, update selected.txt and STATE.md, and re-render the video.`;
+    copyNow();
+  }
+  function copyNow() {
+    const inp = document.getElementById('pInput');
+    const btn = document.getElementById('copyBtn');
+    const done = () => {
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = 'Copy Direct Prompt'; btn.classList.remove('ok'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(inp.value).then(done).catch(() => { inp.select(); document.execCommand('copy'); done(); });
+    } else {
+      inp.select(); document.execCommand('copy'); done();
+    }
+  }
+  document.getElementById('copyBtn').onclick = copyNow;
+</script>
+</body>
+</html>

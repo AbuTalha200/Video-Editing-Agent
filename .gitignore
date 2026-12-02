@@ -17,6 +17,10 @@ The styles/06- Roblox/Roblox-Shorts-Skill.zip
 assets/Image's/Copy of Earth.png
 assets/footage/pexels-7262665-man-talking-9x16.mp4
 
+# Project intermediate uncompressed WAV stems & scratch chunks (MP3s + mastered MP4 are tracked)
+projects/*/audio/tts_chunks/
+projects/*/**/*.wav
+
 # OS junk
 Thumbs.db
 Desktop.ini

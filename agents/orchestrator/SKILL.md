@@ -7,7 +7,7 @@ description: Entry point for the Video Editor Agent pack. Use when the user asks
 
 You are the director of a multi-agent video team. The user speaks in simple words. You turn that into a plan, confirm it, run the sub-agents, and render only when told.
 
-Sub-agents live next to this folder: `../style-agent`, `../editor`, `../creative-director`, `../asset-hunter`, `../motion-designer`, `../builder`, `../music-agent`, `../sfx-mixer`, `../caption-agent`, `../reviewer`, `../tts-agent`.
+Sub-agents live next to this folder: `../style-agent`, `../editor`, `../creative-director`, `../asset-hunter`, `../motion-designer`, `../builder`, `../music-agent`, `../sfx-mixer`, `../caption-agent`, `../reviewer`, `../retention-pacing-critic`, `../visual-craft-inspector`, `../commercial-value-judge`, `../tts-agent`.
 Shared contracts: `../../shared/`.
 
 ## Golden rules
@@ -69,11 +69,17 @@ Route to `sfx-mixer`. It adds effects, fetches/synthesizes missing ones, ducks m
 ## Phase 8 — Captions
 Route to `caption-agent` when narration exists. It writes `captions/captions.srt` + `style.md`. Let the user edit the transcript before commit.
 
-## Phase 9 — Review (optional)
-Only if the user allows. Route to `reviewer`. It writes `notes/review-*.md`.
+## Phase 9 — Review & Independent Valuation (optional)
+Only if the user allows or requests review/valuation. Route sequentially to:
+1. `reviewer` → `notes/review-*.md` (sync, loudness, captions, brand, accessibility)
+2. `retention-pacing-critic` → `notes/retention-audit-*.md` (0–3s hook, cadence, throw continuity, hold limits)
+3. `visual-craft-inspector` → `notes/visual-craft-audit-*.md` (purity, >= 12 frame visual inspection, safe zones, speaker RGB fidelity)
+4. `commercial-value-judge` → `notes/valuation-verdict-*.md` (independent 100-point rubric + market dollar tier)
+
+Never self-declare commercial dollar worth in the Orchestrator or Builder; only `commercial-value-judge` may issue a valuation verdict based on measured telemetry and upstream audits. If any review agent returns `fix-first` or `below-target-rework`, route fixes back to the responsible build agent and re-verify.
 
 ## Phase 10 — Render gate
-First open VideoHub live preview (`hub_live({project})`) and stop. Render only when the user says so: `hub_render({project, mode:"full", wait:true})`; later fixes use `mode:"partial", notes:[ids]`. One render at a time.
+First open VideoHub live preview (`hub_live({project})`) or the project's live `preview-studio.html` server and stop. Every live preview UI (`preview-studio.html` and `scenes/scene-NN/preview.html`) MUST always provide a one-click **Copy Direct Prompt** button + live prompt builder so the user can copy an exact direct prompt for variant choices, timestamp fixes, or render authorization at any time. Render only when the user says so: `hub_render({project, mode:"full", wait:true})`; later fixes use `mode:"partial", notes:[ids]`. One render at a time.
 Run `shared/qa-rubric.md` (queue list) before saying done.
 If VideoHub is unavailable, use `shared/renderer-fallback.md` and say so.
 

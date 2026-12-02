@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>scene-02 — v2</title>
+<style>
+  @font-face { font-family: 'InterTight'; src: url('../../../scene-01/assets/refs/kit/fonts/InterTight-Var.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: 'InstrumentSerifItalic'; src: url('../../../scene-01/assets/refs/kit/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: block; }
+  @font-face { font-family: 'PlusJakartaSans'; src: url('../../../scene-01/assets/refs/kit/fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: block; }
+  @font-face { font-family: 'KaushanScript'; src: url('../../../scene-01/assets/refs/kit/fonts/KaushanScript.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'CaveatBrush'; src: url('../../../scene-01/assets/refs/kit/fonts/CaveatBrush.woff2') format('woff2'); font-weight: 400; font-display: block; }
+  @font-face { font-family: 'InterVar'; src: url('../../../scene-01/assets/refs/kit/fonts/Inter-Var.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #0a0a0c; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #stage {
+    width: 100vw; height: 100vh;
+    max-width: calc(100vh * 9 / 16);
+    max-height: calc(100vw * 16 / 9);
+    display: block;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<script src="../../../scene-01/assets/refs/kit/vendor/three.global.js"></script>
+<script src="./design.js"></script>
+<script src="./shots.js"></script>
+<script src="../../../scene-01/assets/refs/kit/scenes_library.js"></script>
+<script src="./film.js"></script>
+</body>
+</html>

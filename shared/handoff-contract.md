@@ -63,6 +63,9 @@ projects/<slug>/
 | Caption Agent | `script/transcript.json`, `audio/voiceover.*` | `captions/*` |
 | TTS Agent | `script/script.md` | `audio/voiceover.*` |
 | Reviewer | whole project | `notes/review-*.md` + reopen notes |
+| Retention & Pacing Critic | `brief/*`, `style/*`, `script/*`, `scenes/*`, `render/*` | `notes/retention-audit-*.md` |
+| Visual Craft Inspector | `style/*`, `scenes/*`, `render/*`, raw footage | `notes/visual-craft-audit-*.md`, `notes/qa-frames/` |
+| Commercial Value Judge | whole project + `notes/review-*.md`, `notes/retention-audit-*.md`, `notes/visual-craft-audit-*.md` | `notes/valuation-verdict-*.md` |
 
 ## Rules
 
