@@ -14,5 +14,11 @@
 | 10 | Caption Agent | `agents/caption-agent` | 8 |
 | 11 | TTS Agent (optional) | `agents/tts-agent` | 2b |
 | 12 | Reviewer (optional) | `agents/reviewer` | 9 |
+| 13 | Forensic Analyzer (StyleClone v3) | `agents/forensic-analyzer` | 1a (reverse-engineer) |
+| 14 | Narrative Architect (StyleClone v3) | `agents/narrative-architect` | 1b (story & beat plan) |
+| 15 | Visual Compiler (StyleClone v3) | `agents/visual-compiler` | 1c (HTML5/Canvas stage) |
+| 16 | Audio Cloner (StyleClone v3) | `agents/audio-cloner` | 1d (SFX, ducking, LUFS) |
+| 17 | Style-Clone Auditor (StyleClone v3) | `agents/style-clone-auditor` | QA (18-metric audit) |
+| 18 | Motion Craft Reviewer ($1K Agency Bar) | `agents/motion-craft-reviewer` | Pre-Prod + Preview + Final QA |
 
-Shared contracts live in `shared/`. Project template lives in `projects/_template/`.
+Shared contracts live in `shared/`. Project template lives in `projects/_template/`. StyleClone v3 engine lives in `tools/style_cloner/`.

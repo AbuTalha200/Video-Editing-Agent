@@ -18,19 +18,20 @@ Follow `references/new-style-builder.md`.
 3. Write `projects/<slug>/style/style-kit.md` with concrete values (hex, px, ms, cubic-bezier).
 4. Optionally emit an installable skill folder (`style-skill/` with `SKILL.md` + `assets/`) so the user can reuse it.
 
-## Mode B — Reverse engineer a reference
+## Mode B — Reverse engineer a reference (StyleClone v3)
 
-Follow `references/reverse-engineer.md`.
+Follow `references/reverse-engineer.md` and coordinate the StyleClone v3 sub-agents (`../forensic-analyzer`, `../narrative-architect`, `../visual-compiler`, `../audio-cloner`, `../style-clone-auditor`) powered by `tools/style_cloner/cloner.py`.
 
-1. Ask for the reference: a file path or link; ideally 2–5 videos by the same creator (averages out one-off choices).
-2. Analyze: cuts, pacing, shot lengths, color, type, transitions, sound, captions.
+1. Ask for the reference: 1–10 local video paths or links (2–5 videos by the same creator recommended to average out one-off choices).
+2. Route to `forensic-analyzer`: runs `python3 tools/style_cloner/cloner.py measure|batch` to measure all 12 dimensions (cuts, transitions, shot-interior motion & smoothness, CIELAB color/grading/grain/vignette, layout & caption zones, speech/VAD pauses, EBU R128 loudness, adaptive music bed, 3-band SFX transients) and inspects all 4 visual sheet tiers (`sweep`, 7-frame 0.067s `edits`, `still`, `caption_crops`).
 3. Tag every finding:
-   - **SEEN** — measured from the file.
-   - **INFERRED** — reasoned, not directly measured.
-   - **UNKNOWN** — not knowable from the file.
-4. Write `projects/<slug>/style/style-kit.md` with the numbers a rebuild needs.
-5. Emit an installable style skill folder and tell the user where it was saved.
-6. Remind them once: study the style, make your own video with your own material.
+   - **SEEN** — measured from the file or visible on sheets (with number/timestamp).
+   - **INFERRED** — reasoned from measured/visible evidence.
+   - **UNKNOWN** — not knowable from a finished file.
+4. Write canonical `projects/<slug>/style/style-dna.json` (`styleclone/3.0`), `style/evidence.md`, and `style/style-kit.md`.
+5. Compile a standalone reusable creator skill ZIP + `SKILL.md` via `python3 tools/style_cloner/cloner.py compile-skill` and tell the user where it was saved.
+6. When rebuilding a new video in that style: route through `narrative-architect` → `visual-compiler` → `audio-cloner` → `style-clone-auditor` (18-metric `compare` + 0–100 Fidelity Score ≥ 85).
+7. Remind them once: study the style, make your own video with your own material.
 
 ## Rules
 - Never oversell measurements. If speech tools are missing, say speech findings are UNKNOWN.

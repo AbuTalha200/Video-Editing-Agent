@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kinetic UI Motion — Studio Stage</title>
+<style>
+@font-face { font-family: 'PlusJakartaSans'; src: url('./fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'BarlowCondensed'; src: url('./fonts/BarlowCondensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'KaushanScript'; src: url('./fonts/KaushanScript.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'CaveatBrush'; src: url('./fonts/CaveatBrush.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #07090f; color: #f8fafc; font-family: 'PlusJakartaSans', sans-serif; overflow: hidden; }
+body.render-mode .chrome { display: none !important; }
+body.render-mode #wrap { position: fixed; inset: 0; padding: 0; }
+body.render-mode #stage { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }
+.app { display: grid; grid-template-rows: 52px 1fr 78px; height: 100vh; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 0 18px; background: #0e131f; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; font-weight: 700; }
+#wrap { display: flex; align-items: center; justify-content: center; padding: 16px; min-height: 0; }
+#stage { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,0.65); }
+footer { display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #0e131f; border-top: 1px solid rgba(255,255,255,0.08); }
+button { background: #1a2235; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 6px 11px; font: 700 12px 'PlusJakartaSans', sans-serif; cursor: pointer; }
+button.active { background: #ef3139; border-color: #ef3139; color: #fff; }
+#scrub { flex: 1; accent-color: #ef3139; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="chrome">
+    <span>Kinetic UI Motion · Skill #27</span>
+    <div style="display:flex;gap:6px">
+      <button id="b169">16:9</button><button id="b916">9:16</button><button id="b11">1:1</button>
+      <button id="bPlay">Play</button>
+    </div>
+  </header>
+  <main id="wrap"><canvas id="stage" width="1920" height="1080"></canvas></main>
+  <footer class="chrome">
+    <span id="tc" style="min-width:110px;font-variant-numeric:tabular-nums">00.00 / 00.00s</span>
+    <input id="scrub" type="range" min="0" max="10" step="0.01" value="0" />
+  </footer>
+</div>
+<audio id="aud" preload="auto" style="display:none"></audio>
+<script src="./plan.js"></script>
+<script src="./kinetic_ui_engine.js"></script>
+<script>
+(async function () {
+  const qs = new URLSearchParams(location.search);
+  const renderMode = qs.get("render") === "1";
+  if (renderMode) document.body.classList.add("render-mode");
+  const plan = window.VH_PLAN || { scenes: [] };
+  const stage = new window.KineticUIStage(document.getElementById("stage"), plan);
+  const asp = qs.get("aspect") || plan.aspect || "16:9";
+  stage.setAspect(asp);
+  await stage.preload();
+
+  window.VH_DESIGN = { skill: "kinetic-ui-motion", theme: plan.theme || "swiss_light", aspect: asp };
+  window.VH_SCENES = (plan.scenes || []).map((s, i) => ({ name: s.id || `${s.type}-${i + 1}`, t0: Number(s.start), t1: Number(s.end) }));
+  window.renderOut = (t) => stage.renderOut(Number(t));
+  window.renderOutAsync = (t) => stage.renderOutAsync(Number(t));
+  window.READY = true;
+  if (renderMode) { stage.renderOut(0); return; }
+
+  const aud = document.getElementById("aud");
+  if (plan.mix_audio) aud.src = plan.mix_audio;
+  const scrub = document.getElementById("scrub"), tc = document.getElementById("tc"), bPlay = document.getElementById("bPlay");
+  scrub.max = stage.duration.toFixed(2);
+  let playing = false, curT = 0, last = 0;
+  const draw = (t) => { curT = Math.max(0, Math.min(stage.duration, t)); stage.renderOut(curT); scrub.value = curT.toFixed(2); tc.textContent = `${curT.toFixed(2)} / ${stage.duration.toFixed(2)}s`; };
+  const tick = (ts) => { if (!playing) return; if (!last) last = ts; const dt = (ts - last) / 1000; last = ts; draw(curT + dt >= stage.duration ? 0 : curT + dt); requestAnimationFrame(tick); };
+  bPlay.onclick = () => { playing = !playing; bPlay.textContent = playing ? "Pause" : "Play"; bPlay.classList.toggle("active", playing); last = 0; if (playing) { if (aud.src) { aud.currentTime = curT; aud.play().catch(() => {}); } requestAnimationFrame(tick); } else aud.pause(); };
+  scrub.oninput = () => { draw(parseFloat(scrub.value)); if (aud.src) aud.currentTime = curT; };
+  [["b169", "16:9"], ["b916", "9:16"], ["b11", "1:1"]].forEach(([id, a]) => {
+    const el = document.getElementById(id);
+    el.classList.toggle("active", a === asp);
+    el.onclick = () => { stage.setAspect(a); ["b169", "b916", "b11"].forEach((k) => document.getElementById(k).classList.toggle("active", k === id)); draw(curT); };
+  });
+  draw(0.3);
+})();
+</script>
+</body>
+</html>

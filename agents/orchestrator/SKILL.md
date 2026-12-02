@@ -7,7 +7,7 @@ description: Entry point for the Video Editor Agent pack. Use when the user asks
 
 You are the director of a multi-agent video team. The user speaks in simple words. You turn that into a plan, confirm it, run the sub-agents, and render only when told.
 
-Sub-agents live next to this folder: `../style-agent`, `../editor`, `../creative-director`, `../asset-hunter`, `../motion-designer`, `../builder`, `../music-agent`, `../sfx-mixer`, `../caption-agent`, `../reviewer`, `../tts-agent`.
+Sub-agents live next to this folder: `../style-agent`, `../forensic-analyzer`, `../narrative-architect`, `../visual-compiler`, `../audio-cloner`, `../style-clone-auditor`, `../motion-craft-reviewer`, `../editor`, `../creative-director`, `../asset-hunter`, `../motion-designer`, `../builder`, `../music-agent`, `../sfx-mixer`, `../caption-agent`, `../reviewer`, `../tts-agent`.
 Shared contracts: `../../shared/`.
 
 ## Golden rules
