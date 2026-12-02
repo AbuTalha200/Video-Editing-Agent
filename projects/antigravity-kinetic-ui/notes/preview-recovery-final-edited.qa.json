@@ -1,0 +1,28 @@
+{
+  "summary": "The corrected primary Preview opens the Antigravity film player. The 30-second source resolves at 1080×1920, reports duration and playback metadata, and responds to its native play and pause controls.",
+  "groups": [
+    {
+      "title": "The primary preview should load",
+      "checks": [
+        {
+          "label": "The preview shows the Antigravity film player",
+          "status": "passed",
+          "startSeconds": 0,
+          "endSeconds": 3.966666666666667
+        },
+        {
+          "label": "The 30-second video plays at its expected dimensions",
+          "status": "passed",
+          "startSeconds": 3.966666666666667,
+          "endSeconds": 8.333333333333334
+        },
+        {
+          "label": "The player exposes a working pause control",
+          "status": "passed",
+          "startSeconds": 8.333333333333334,
+          "endSeconds": 12.3
+        }
+      ]
+    }
+  ]
+}

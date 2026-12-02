@@ -1,0 +1,15 @@
+{
+  "source": "script/script.md",
+  "voice": "none",
+  "fps": 60,
+  "duration": 30,
+  "segments": [
+    {"start": 0.0, "end": 3.5, "text": "A NEW KIND OF DEVELOPMENT PLATFORM"},
+    {"start": 3.5, "end": 7.5, "text": "YOU SET THE DIRECTION."},
+    {"start": 7.5, "end": 13.5, "text": "AGENTS MOVE THE WORK FORWARD."},
+    {"start": 13.5, "end": 19.5, "text": "PLAN. EXECUTE. VERIFY."},
+    {"start": 19.5, "end": 24.5, "text": "EDITOR. TERMINAL. BROWSER."},
+    {"start": 24.5, "end": 27.4, "text": "SEE THE WORK."},
+    {"start": 27.4, "end": 30.0, "text": "GOOGLE ANTIGRAVITY / BUILD IN THE AGENT-FIRST ERA"}
+  ]
+}

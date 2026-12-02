@@ -1,0 +1,2 @@
+Selected: B — Kinetic UI (recommended)
+Reason: Three coordinated panels reveal editor, terminal, and browser as distinct surfaces without clutter. Final-render instruction delegated the variant choice; the Reviewer role will assess the finished pass.

@@ -1,0 +1,17 @@
+{
+  "source": null,
+  "source_type": "scripted_motion_graphics",
+  "fps": 60,
+  "duration": 30,
+  "cuts": [],
+  "segments": [
+    {"start": 0.0, "end": 3.5, "beat": "hook"},
+    {"start": 3.5, "end": 7.5, "beat": "intent"},
+    {"start": 7.5, "end": 13.5, "beat": "parallel-work"},
+    {"start": 13.5, "end": 19.5, "beat": "plan-execute-verify"},
+    {"start": 19.5, "end": 24.5, "beat": "connected-surfaces"},
+    {"start": 24.5, "end": 27.4, "beat": "proof"},
+    {"start": 27.4, "end": 30.0, "beat": "close"}
+  ],
+  "note": "No source footage was provided, so there are no trims or cut ranges. This is an original motion-graphics timeline."
+}

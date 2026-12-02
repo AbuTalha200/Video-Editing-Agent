@@ -551,6 +551,7 @@ function renderAt(t) {
 }
 
 const proxy = { t: 0 };
+window.__timelines ||= {};
 window.__graphite = { renderAt, PLAN };
 build().then(() => {
   const tl = gsap.timeline({ paused: true });

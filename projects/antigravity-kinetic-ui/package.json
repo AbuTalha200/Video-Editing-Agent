@@ -1,0 +1,14 @@
+{
+  "name": "antigravity-kinetic-ui-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audio:generate": "python3 audio/synthesize.py",
+    "audio:mix": "ffmpeg -hide_banner -y -i music/quiet-lift.wav -i sfx/ui-cues.wav -filter_complex \"[0:a][1:a]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1:LRA=9[mix]\" -map \"[mix]\" -ar 48000 -ac 2 -c:a pcm_s16le audio/mix.wav",
+    "render:frames": "NODE_PATH=./node_modules CHROME_PATH=/usr/bin/google-chrome node ../../tools/render_frames.js --html render/index.html --fps 60 --dur 30 --width 1080 --height 1920 --format jpeg --out render/frames",
+    "encode:video": "ffmpeg -hide_banner -y -framerate 60 -start_number 0 -i render/frames/%06d.jpg -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v libx264 -preset slow -crf 15 -profile:v high -level:v 5.1 -pix_fmt yuv420p -r 60 -fps_mode cfr -frames:v 1800 -t 30 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart render/output/antigravity-kinetic-ui-30s.mp4"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}
