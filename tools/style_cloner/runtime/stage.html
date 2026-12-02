@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StyleClone v3 — Live Studio Preview</title>
+<style>
+@font-face { font-family: 'PlusJakartaSans'; src: url('./fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'BarlowCondensed'; src: url('./fonts/BarlowCondensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'KaushanScript'; src: url('./fonts/KaushanScript.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'CaveatBrush'; src: url('./fonts/CaveatBrush.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'PatrickHand'; src: url('./fonts/PatrickHand.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #070a12; color: #e2e8f0; font-family: 'PlusJakartaSans', system-ui, sans-serif; overflow: hidden; }
+body.render-mode { background: #000; }
+body.render-mode .studio-chrome { display: none !important; }
+body.render-mode #stageWrap { position: fixed; inset: 0; padding: 0; }
+body.render-mode #stage { width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; }
+
+.app { display: grid; grid-template-rows: 54px 1fr 118px; height: 100vh; width: 100vw; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: #0d1322; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: -0.02em; }
+.pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+.controls-top { display: flex; align-items: center; gap: 8px; }
+button { background: #172036; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 6px 12px; font: 700 12px/1 'PlusJakartaSans', sans-serif; cursor: pointer; transition: 0.15s; }
+button:hover { background: #22304f; }
+button.active { background: #38bdf8; color: #070a12; border-color: #38bdf8; }
+
+.workspace { display: grid; grid-template-columns: 1fr 310px; min-height: 0; }
+#stageWrap { display: flex; align-items: center; justify-content: center; padding: 18px; min-height: 0; min-width: 0; background: radial-gradient(circle at 50% 45%, #11192e 0%, #070a12 75%); }
+#stage { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 24px 64px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.1); background: #000; }
+
+.sidebar { background: #0c111e; border-left: 1px solid rgba(255,255,255,0.08); padding: 16px; overflow-y: auto; font-size: 12px; }
+.sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; margin: 14px 0 8px; }
+.sidebar h3:first-child { margin-top: 0; }
+.kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); gap: 8px; }
+.kv span:first-child { color: #94a3b8; }
+.kv span:last-child { font-weight: 700; color: #f8fafc; text-align: right; }
+.swatches { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.swatch { display: flex; align-items: center; gap: 5px; background: #141c2f; padding: 4px 7px; border-radius: 6px; font-size: 11px; }
+.dot { width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); }
+
+.timeline { background: #0d1322; border-top: 1px solid rgba(255,255,255,0.08); padding: 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+.trow { display: flex; align-items: center; gap: 12px; }
+.timecode { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; min-width: 118px; color: #38bdf8; }
+#scrubber { flex: 1; accent-color: #38bdf8; cursor: pointer; }
+.scene-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.spill { font-size: 11px; padding: 4px 9px; white-space: nowrap; }
+@media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } .sidebar { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar studio-chrome">
+    <div class="brand">
+      <span>StyleClone v3 Studio</span>
+      <span class="pill" id="creatorPill">Creator DNA</span>
+    </div>
+    <div class="controls-top">
+      <button id="btn169" class="active">16:9 Landscape</button>
+      <button id="btn916">9:16 Vertical</button>
+      <button id="btnPlay">Play</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="stageWrap">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+    </section>
+    <aside class="sidebar studio-chrome" id="dnaPanel"></aside>
+  </main>
+
+  <footer class="timeline studio-chrome">
+    <div class="trow">
+      <span class="timecode" id="timecode">00.00 / 00.00s</span>
+      <input id="scrubber" type="range" min="0" max="10" step="0.01" value="0" />
+    </div>
+    <div class="scene-pills" id="scenePills"></div>
+  </footer>
+</div>
+
+<audio id="mixAudio" preload="auto" style="display:none"></audio>
+<script src="./design.js"></script>
+<script src="./storyboard.js"></script>
+<script src="./engine.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const renderMode = params.get("render") === "1";
+  if (renderMode) document.body.classList.add("render-mode");
+
+  const design = window.VH_DESIGN || {};
+  const storyboard = window.VH_STORYBOARD || { scenes: [] };
+  const canvas = document.getElementById("stage");
+  const stage = new window.StyleCloneStage(canvas, design, storyboard);
+  const reqAspect = params.get("aspect") || design.aspect || "16:9";
+  stage.setAspect(reqAspect);
+
+  await stage.preload();
+
+  // VideoHub / shared/editor-contract.md globals
+  window.VH_SCENES = (storyboard.scenes || []).map((s, i) => ({
+    name: s.id || `${s.type || "scene"}-${i + 1}`,
+    t0: Number(s.start || 0),
+    t1: Number(s.end || 0),
+  }));
+  window.renderOut = (t) => stage.renderOut(Number(t));
+  window.renderOutAsync = (t) => stage.renderOutAsync(Number(t));
+  window.READY = true;
+
+  if (renderMode) {
+    stage.renderOut(0);
+    return;
+  }
+
+  // Interactive Studio Chrome wiring
+  const creatorPill = document.getElementById("creatorPill");
+  creatorPill.textContent = `${design.creator || "Cloned Style"} · ${design.schema || "styleclone/3.0"}`;
+
+  const dnaPanel = document.getElementById("dnaPanel");
+  const T = design.tokens || {};
+  const meta = design.metrics || {};
+  dnaPanel.innerHTML = `
+    <h3>Forensic Style DNA</h3>
+    <div class="kv"><span>Polarity / Surface</span><span>${T.polarity || "dark"} / ${design.surface_style || "dark_studio"}</span></div>
+    <div class="kv"><span>Pacing</span><span>${meta.cuts_per_min ?? "—"} cuts/min</span></div>
+    <div class="kv"><span>Median Shot</span><span>${meta.shot_median_s ?? "—"}s</span></div>
+    <div class="kv"><span>Smoothness</span><span>${meta.smoothness_index ?? "—"}/100</span></div>
+    <div class="kv"><span>Easing Curve</span><span>${(design.motion && design.motion.easing) || "expoOut"}</span></div>
+    <div class="kv"><span>Camera Class</span><span>${meta.camera_class || "—"}</span></div>
+    <div class="kv"><span>Captions</span><span>${(design.captions && design.captions.archetype) || "word_pop_bounce"}</span></div>
+    <div class="kv"><span>Loudness</span><span>${meta.lufs ?? "—"} LUFS</span></div>
+    <div class="kv"><span>SFX Signature</span><span>${meta.sfx_profile || "—"}</span></div>
+    <h3>CIELAB Palette Ramp</h3>
+    <div class="swatches">
+      ${[
+        ["BG", T.background], ["Card", T.card_bg], ["Text", T.text_primary],
+        ["Acc 1", T.accent_primary], ["Acc 2", T.accent_secondary],
+      ].filter((x) => x[1]).map(([lbl, hex]) => `<div class="swatch"><span class="dot" style="background:${hex}"></span>${lbl} ${hex}</div>`).join("")}
+    </div>
+    <h3>Grading & Texture</h3>
+    <div class="kv"><span>Contrast</span><span>${(design.grading && design.grading.contrast_class) || "balanced"}</span></div>
+    <div class="kv"><span>Temperature</span><span>${(design.grading && design.grading.temperature) || "neutral"}</span></div>
+    <div class="kv"><span>Film Grain</span><span>${(design.grading && design.grading.grain) || "subtle"}</span></div>
+    <div class="kv"><span>Vignette</span><span>${(design.grading && design.grading.vignette) || "subtle"}</span></div>
+    <div class="kv"><span>Protect Skin</span><span>${(design.grading && design.grading.protect_skin_tones) !== false ? "ON" : "OFF"}</span></div>
+  `;
+
+  const audioEl = document.getElementById("mixAudio");
+  if (design.mix_audio) { audioEl.src = design.mix_audio; }
+
+  const scrubber = document.getElementById("scrubber");
+  const timecode = document.getElementById("timecode");
+  const btnPlay = document.getElementById("btnPlay");
+  const btn169 = document.getElementById("btn169");
+  const btn916 = document.getElementById("btn916");
+  scrubber.max = stage.duration.toFixed(2);
+
+  let playing = false, curT = 0, lastTs = 0;
+  function drawNow(t) {
+    curT = Math.max(0, Math.min(stage.duration, t));
+    stage.renderOut(curT);
+    scrubber.value = curT.toFixed(2);
+    timecode.textContent = `${curT.toFixed(2).padStart(5, "0")} / ${stage.duration.toFixed(2)}s`;
+  }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (curT + dt >= stage.duration) {
+      drawNow(0);
+      if (audioEl.src) { audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+    } else {
+      drawNow(curT + dt);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "Pause" : "Play";
+    btnPlay.classList.toggle("active", playing);
+    lastTs = 0;
+    if (playing) {
+      if (audioEl.src) { audioEl.currentTime = curT; audioEl.play().catch(() => {}); }
+      requestAnimationFrame(tick);
+    } else {
+      audioEl.pause();
+    }
+  };
+
+  scrubber.oninput = () => {
+    drawNow(parseFloat(scrubber.value));
+    if (audioEl.src) audioEl.currentTime = curT;
+  };
+
+  const setAsp = (a) => {
+    stage.setAspect(a);
+    btn169.classList.toggle("active", a === "16:9");
+    btn916.classList.toggle("active", a === "9:16");
+    drawNow(curT);
+  };
+  btn169.onclick = () => setAsp("16:9");
+  btn916.onclick = () => setAsp("9:16");
+  if (reqAspect === "9:16") setAsp("9:16");
+
+  const pills = document.getElementById("scenePills");
+  (storyboard.scenes || []).forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "spill";
+    b.textContent = `${i + 1}. ${s.type || "scene"} (${Number(s.start).toFixed(1)}s)`;
+    b.onclick = () => { drawNow(Number(s.start) + 0.05); if (audioEl.src) audioEl.currentTime = curT; };
+    pills.appendChild(b);
+  });
+
+  drawNow(0.4);
+})();
+</script>
+</body>
+</html>

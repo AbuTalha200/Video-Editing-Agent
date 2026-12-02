@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google Antigravity — VideoHub 60fps Studio & 3-Variant Preview</title>
+<style>
+@font-face { font-family: 'PlusJakartaSans'; src: url('./fonts/PlusJakartaSans.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'BarlowCondensed'; src: url('./fonts/BarlowCondensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #070a10; color: #f8fafc; font-family: 'PlusJakartaSans', sans-serif; overflow: hidden; }
+body.render-mode .chrome { display: none !important; }
+body.render-mode #app { display: block; }
+body.render-mode #mainWrap { position: fixed; inset: 0; padding: 0; }
+body.render-mode #stage { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; box-shadow: none !important; }
+
+#app { display: grid; grid-template-rows: 54px 1fr 144px; height: 100vh; }
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; background: #0d121d; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: -0.01em; }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(26,115,232,0.18); color: #60a5fa; border: 1px solid rgba(96,165,250,0.3); }
+.tabs { display: flex; gap: 8px; }
+button {
+  background: #161f32; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 9px; padding: 6px 12px; font: 700 12px 'PlusJakartaSans', sans-serif; cursor: pointer; transition: 0.15s;
+}
+button:hover { background: #1e2a42; }
+button.active { background: #1a73e8; border-color: #3b82f6; color: #fff; }
+button.play-btn { background: #16a34a; border-color: #22c55e; color: #fff; min-width: 84px; }
+button.play-btn.playing { background: #ef4444; border-color: #f87171; }
+
+#mainWrap { display: flex; align-items: center; justify-content: center; padding: 14px 20px; min-height: 0; position: relative; }
+#stage { max-width: 100%; max-height: 100%; aspect-ratio: 16/9; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); background: #fff; }
+
+#compareWrap {
+  display: none; width: 100%; height: 100%; flex-direction: column; gap: 12px; justify-content: center;
+}
+#compareWrap.show { display: flex; }
+.cmp-bar { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.cmp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; align-items: center; }
+.cmp-card {
+  background: #0d1320; border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px; transition: 0.15s;
+}
+.cmp-card.selected { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.28); }
+.cmp-card canvas { width: 100%; aspect-ratio: 16/9; border-radius: 8px; background: #0a0c12; }
+.cmp-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
+
+footer {
+  background: #0d121d; border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 20px; display: flex; flex-direction: column; gap: 10px;
+}
+.transport { display: flex; align-items: center; gap: 12px; }
+#scrub { flex: 1; accent-color: #1a73e8; height: 6px; cursor: pointer; }
+.tc { font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; min-width: 175px; }
+.matrix { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.sc-box {
+  background: #121928; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 6px 8px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.sc-box.now { border-color: #38bdf8; background: #162238; }
+.sc-title { font-size: 11px; font-weight: 700; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.v-row { display: flex; gap: 4px; }
+.v-btn { flex: 1; padding: 3px 0; font-size: 11px; border-radius: 6px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="chrome">
+    <div class="brand">
+      <span>Google Antigravity · "LIFTOFF"</span>
+      <span class="badge">1920×1080 · 60 FPS</span>
+      <span class="badge">VideoHub Preview · -14.2 LUFS</span>
+    </div>
+    <div class="tabs">
+      <button id="tabFilm" class="active">Full 22s Film</button>
+      <button id="tabCompare">3-Variant Compare (Phase 5)</button>
+      <button id="btnAudio" class="active">Audio: ON</button>
+      <button id="btnPlay" class="play-btn">▶ Play</button>
+    </div>
+  </header>
+
+  <main id="mainWrap">
+    <canvas id="stage" width="1920" height="1080"></canvas>
+    <div id="compareWrap" class="chrome">
+      <div class="cmp-bar" id="cmpSceneBar"></div>
+      <div class="cmp-grid">
+        <div class="cmp-card" id="cardA">
+          <div class="cmp-head"><span>Variant A — Swiss Editorial</span><button data-pick="A">Select A</button></div>
+          <canvas id="cmpA" width="1920" height="1080"></canvas>
+        </div>
+        <div class="cmp-card selected" id="cardB">
+          <div class="cmp-head"><span>Variant B — Kinetic Hero ★ (Rec)</span><button data-pick="B" class="active">Select B</button></div>
+          <canvas id="cmpB" width="1920" height="1080"></canvas>
+        </div>
+        <div class="cmp-card" id="cardC">
+          <div class="cmp-head"><span>Variant C — 3D Spatial</span><button data-pick="C">Select C</button></div>
+          <canvas id="cmpC" width="1920" height="1080"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="chrome">
+    <div class="transport">
+      <span class="tc" id="tc">00.00 / 22.00s · F 0000</span>
+      <input id="scrub" type="range" min="0" max="22" step="0.0166667" value="0" />
+      <span class="tc" id="pickCode" style="text-align:right;min-width:130px">Picks: BBABCC</span>
+    </div>
+    <div class="matrix" id="matrix"></div>
+  </footer>
+</div>
+
+<audio id="aud" src="./media/mix.wav" preload="auto" style="display:none"></audio>
+<script src="./antigravity_engine.js"></script>
+<script>
+(async function () {
+  const qs = new URLSearchParams(location.search);
+  const renderMode = qs.get("render") === "1";
+  if (renderMode) document.body.classList.add("render-mode");
+
+  const initVariants = { "01": "B", "02": "B", "03": "A", "04": "B", "05": "C", "06": "C" };
+  const vCode = qs.get("variants");
+  if (vCode && vCode.length === 6) {
+    ["01", "02", "03", "04", "05", "06"].forEach((id, i) => {
+      if (["A", "B", "C"].includes(vCode[i])) initVariants[id] = vCode[i];
+    });
+  }
+  const onlyScene = qs.get("scene");
+  const singleVar = qs.get("variant");
+  if (onlyScene && singleVar) initVariants[onlyScene] = singleVar;
+
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+  const film = new window.AntigravityFilm(document.getElementById("stage"), {
+    variants: initVariants,
+    onlyScene: onlyScene || null,
+  });
+
+  // Strict VideoHub Editor Contract (shared/editor-contract.md)
+  window.VH_DESIGN = {
+    project: "antigravity",
+    skill: "kinetic-ui-motion",
+    aspect: "16:9",
+    width: 1920,
+    height: 1080,
+    fps: 60,
+    duration: film.duration,
+    variants: film.variants,
+  };
+  window.VH_SCENES = window.ANTIGRAVITY_SCENES.map((s) => ({ name: `${s.id} ${s.name}`, t0: s.t0, t1: s.t1 }));
+  window.renderOut = (t) => film.renderOut(Number(t));
+  window.renderOutAsync = (t) => film.renderOutAsync(Number(t));
+  window.READY = true;
+
+  if (renderMode) {
+    film.renderOut(onlyScene ? (window.ANTIGRAVITY_SCENES.find((s) => s.id === onlyScene)?.t0 || 0) : 0);
+    return;
+  }
+
+  // Interactive 60fps Studio & 3-Variant Compare Controller
+  const aud = document.getElementById("aud");
+  const scrub = document.getElementById("scrub");
+  const tc = document.getElementById("tc");
+  const pickCode = document.getElementById("pickCode");
+  const btnPlay = document.getElementById("btnPlay");
+  const btnAudio = document.getElementById("btnAudio");
+  const tabFilm = document.getElementById("tabFilm");
+  const tabCompare = document.getElementById("tabCompare");
+  const stageEl = document.getElementById("stage");
+  const cmpWrap = document.getElementById("compareWrap");
+  const matrixEl = document.getElementById("matrix");
+  const cmpSceneBar = document.getElementById("cmpSceneBar");
+
+  let mode = "film"; // "film" | "compare"
+  let cmpSceneId = "01";
+  let audioOn = true;
+  let playing = false;
+  let curT = 0.0;
+  let lastTs = 0;
+
+  const cmpFilms = {
+    A: new window.AntigravityFilm(document.getElementById("cmpA"), { variants: { "01":"A","02":"A","03":"A","04":"A","05":"A","06":"A" }, onlyScene: "01" }),
+    B: new window.AntigravityFilm(document.getElementById("cmpB"), { variants: { "01":"B","02":"B","03":"B","04":"B","05":"B","06":"B" }, onlyScene: "01" }),
+    C: new window.AntigravityFilm(document.getElementById("cmpC"), { variants: { "01":"C","02":"C","03":"C","04":"C","05":"C","06":"C" }, onlyScene: "01" }),
+  };
+
+  function updatePickUI() {
+    const code = ["01","02","03","04","05","06"].map((id) => film.variants[id]).join("");
+    pickCode.textContent = `Picks: ${code}`;
+    document.querySelectorAll(".sc-box").forEach((box) => {
+      const id = box.dataset.id;
+      box.querySelectorAll(".v-btn").forEach((b) => b.classList.toggle("active", b.dataset.v === film.variants[id]));
+    });
+    ["A","B","C"].forEach((v) => {
+      const card = document.getElementById(`card${v}`);
+      const active = film.variants[cmpSceneId] === v;
+      card.classList.toggle("selected", active);
+      card.querySelector("button").classList.toggle("active", active);
+    });
+  }
+
+  // Build 6-scene variant matrix
+  window.ANTIGRAVITY_SCENES.forEach((sc) => {
+    const box = document.createElement("div");
+    box.className = "sc-box";
+    box.dataset.id = sc.id;
+    box.innerHTML = `<div class="sc-title">${sc.id}. ${sc.name}</div><div class="v-row">
+      <button class="v-btn" data-v="A">A</button>
+      <button class="v-btn" data-v="B">B★</button>
+      <button class="v-btn" data-v="C">C</button>
+    </div>`;
+    box.querySelector(".sc-title").onclick = () => {
+      curT = sc.t0 + 0.02;
+      if (mode === "compare") selectCmpScene(sc.id);
+      drawAt(curT);
+      if (playing && audioOn && mode === "film") aud.currentTime = curT;
+    };
+    box.querySelectorAll(".v-btn").forEach((b) => {
+      b.onclick = () => {
+        film.setVariant(sc.id, b.dataset.v);
+        updatePickUI();
+        drawAt(curT);
+      };
+    });
+    matrixEl.appendChild(box);
+
+    const cb = document.createElement("button");
+    cb.textContent = `${sc.id}. ${sc.name}`;
+    cb.dataset.id = sc.id;
+    cb.onclick = () => selectCmpScene(sc.id);
+    cmpSceneBar.appendChild(cb);
+  });
+
+  document.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.onclick = () => {
+      film.setVariant(cmpSceneId, btn.dataset.pick);
+      updatePickUI();
+    };
+  });
+
+  function selectCmpScene(id) {
+    cmpSceneId = id;
+    const sc = window.ANTIGRAVITY_SCENES.find((s) => s.id === id);
+    ["A","B","C"].forEach((k) => { cmpFilms[k].onlyScene = id; });
+    cmpSceneBar.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.id === id));
+    curT = sc.t0;
+    updatePickUI();
+    drawAt(curT);
+  }
+
+  function drawAt(t) {
+    curT = Math.max(0, Math.min(film.duration, t));
+    if (mode === "film") {
+      film.renderOut(curT);
+    } else {
+      const sc = window.ANTIGRAVITY_SCENES.find((s) => s.id === cmpSceneId);
+      const loopT = sc.t0 + (((curT - sc.t0) % (sc.t1 - sc.t0)) + (sc.t1 - sc.t0)) % (sc.t1 - sc.t0);
+      cmpFilms.A.renderOut(loopT);
+      cmpFilms.B.renderOut(loopT);
+      cmpFilms.C.renderOut(loopT);
+    }
+    scrub.value = curT.toFixed(4);
+    tc.textContent = `${curT.toFixed(2)} / ${film.duration.toFixed(2)}s · F ${String(Math.round(curT * 60)).padStart(4, "0")}`;
+    const curSc = window.ANTIGRAVITY_SCENES.find((s) => curT >= s.t0 && curT < s.t1) || window.ANTIGRAVITY_SCENES[5];
+    document.querySelectorAll(".sc-box").forEach((b) => b.classList.toggle("now", b.dataset.id === curSc.id));
+  }
+
+  function loop(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (mode === "film") {
+      if (audioOn && !aud.paused && isFinite(aud.currentTime)) {
+        curT = aud.currentTime >= film.duration - 0.02 ? 0 : aud.currentTime;
+      } else {
+        curT = curT + dt >= film.duration ? 0 : curT + dt;
+      }
+    } else {
+      const sc = window.ANTIGRAVITY_SCENES.find((s) => s.id === cmpSceneId);
+      curT += dt;
+      if (curT >= sc.t1) curT = sc.t0;
+    }
+    drawAt(curT);
+    requestAnimationFrame(loop);
+  }
+
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "⏸ Pause" : "▶ Play";
+    btnPlay.classList.toggle("playing", playing);
+    lastTs = 0;
+    if (playing) {
+      if (audioOn && mode === "film") { aud.currentTime = curT; aud.play().catch(() => {}); }
+      requestAnimationFrame(loop);
+    } else {
+      aud.pause();
+    }
+  };
+
+  btnAudio.onclick = () => {
+    audioOn = !audioOn;
+    btnAudio.textContent = audioOn ? "Audio: ON" : "Audio: OFF";
+    btnAudio.classList.toggle("active", audioOn);
+    if (!audioOn) aud.pause();
+    else if (playing && mode === "film") { aud.currentTime = curT; aud.play().catch(() => {}); }
+  };
+
+  tabFilm.onclick = () => {
+    mode = "film";
+    tabFilm.classList.add("active"); tabCompare.classList.remove("active");
+    stageEl.style.display = "block"; cmpWrap.classList.remove("show");
+    drawAt(curT);
+  };
+  tabCompare.onclick = () => {
+    mode = "compare"; aud.pause();
+    tabCompare.classList.add("active"); tabFilm.classList.remove("active");
+    stageEl.style.display = "none"; cmpWrap.classList.add("show");
+    selectCmpScene(cmpSceneId);
+  };
+
+  scrub.oninput = () => {
+    drawAt(parseFloat(scrub.value));
+    if (audioOn && mode === "film") aud.currentTime = curT;
+  };
+
+  updatePickUI();
+  selectCmpScene("01");
+  mode = "film";
+  drawAt(0.55);
+})();
+</script>
+</body>
+</html>

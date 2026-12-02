@@ -63,6 +63,11 @@ projects/<slug>/
 | Caption Agent | `script/transcript.json`, `audio/voiceover.*` | `captions/*` |
 | TTS Agent | `script/script.md` | `audio/voiceover.*` |
 | Reviewer | whole project | `notes/review-*.md` + reopen notes |
+| Forensic Analyzer | user reference video(s) (1–10) | `style/style-dna.json`, `style/evidence.md`, `style/forensics/sheets/` |
+| Narrative Architect | `style/style-dna.json`, `brief/*`, `script/*` | `style/story-blueprint.md`, `script/storyboard.json` |
+| Visual Compiler | `style/style-dna.json`, `script/storyboard.json`, user media | `render/film/` (`index.html`, `design.js`, `storyboard.js`, `engine.js`, `fonts/`) |
+| Audio Cloner | `style/style-dna.json`, `script/storyboard.json`, repo/user SFX | `audio/mix.wav`, `audio/mix-report.md` |
+| Style-Clone Auditor | original forensic run + `render/film/` + `audio/mix.wav` + rebuild | `notes/clone-audit-*.md`, `notes/compare.json` (18-metric Fidelity Score) |
 
 ## Rules
 

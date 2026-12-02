@@ -1,0 +1,321 @@
+{
+  "schema": "styleclone/3.0",
+  "originality_policy": "style-only",
+  "creator": "Video-18977",
+  "videos_analyzed": 1,
+  "source": {
+    "file": "Video-18977.mp4",
+    "duration_s": 55.82,
+    "probe_method": "ffmpeg_fallback"
+  },
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "aspect": "9:16"
+  },
+  "pacing": {
+    "duration": 55.77,
+    "shots": 23,
+    "hard_cuts": 18,
+    "gradual": 4,
+    "soft_edits": 2,
+    "cuts_per_min": 23.7,
+    "soft_per_min": 2.2,
+    "shot_median_s": 2.4,
+    "shot_p10_s": 1.17,
+    "shot_p90_s": 3.49,
+    "shot_mean_s": 2.42,
+    "shot_max_s": 4.43,
+    "per_minute": [
+      22
+    ],
+    "gradual_kinds": {
+      "wipe": 4
+    }
+  },
+  "hook_curve": {
+    "hook_window": "0-15s",
+    "hook_cuts_per_min": 32.0,
+    "body_cuts_per_min": 20.6,
+    "hook_ratio": 1.55,
+    "first_60s": null,
+    "rest_after_60s": null
+  },
+  "motion": {
+    "energy_median": 0.77,
+    "energy_p90": 2.81,
+    "active_motion_share": 0.346,
+    "smoothness_index": 93.4,
+    "outer_center_ratio": 0.23,
+    "whip_or_burst_count": 8,
+    "camera_class": "locked_talking_head",
+    "recommended_easing": "expoOut"
+  },
+  "colour": {
+    "polarity": "dual_world",
+    "background": "#FAF7FB",
+    "primary_accent": "#2D5283",
+    "secondary_accent": "#5999EA",
+    "tokens": {
+      "polarity": "dual_world",
+      "background": "#FAF7FB",
+      "bg_alt": "#ECE9ED",
+      "card_bg": "#FFFFFF",
+      "card_border": "#D1D5DB",
+      "text_primary": "#111827",
+      "text_muted": "#4B5563",
+      "accent_primary": "#2D5283",
+      "accent_secondary": "#5999EA",
+      "shadow": "rgba(15, 23, 42, 0.14)"
+    },
+    "overall": [
+      {
+        "hex": "#FAF7FB",
+        "share": 0.344
+      },
+      {
+        "hex": "#B8D0F0",
+        "share": 0.1
+      },
+      {
+        "hex": "#2D5383",
+        "share": 0.062
+      },
+      {
+        "hex": "#968D86",
+        "share": 0.032
+      },
+      {
+        "hex": "#D1CCCC",
+        "share": 0.031
+      },
+      {
+        "hex": "#86B8F7",
+        "share": 0.021
+      },
+      {
+        "hex": "#5C9BEB",
+        "share": 0.02
+      },
+      {
+        "hex": "#3E70B0",
+        "share": 0.016
+      }
+    ],
+    "graphics": [
+      {
+        "hex": "#FAF7FB",
+        "share": 0.555
+      },
+      {
+        "hex": "#B7CFEE",
+        "share": 0.172
+      },
+      {
+        "hex": "#D8DEEA",
+        "share": 0.029
+      },
+      {
+        "hex": "#C5C2C4",
+        "share": 0.012
+      },
+      {
+        "hex": "#EBD0BE",
+        "share": 0.01
+      },
+      {
+        "hex": "#F1E3DA",
+        "share": 0.006
+      },
+      {
+        "hex": "#08070A",
+        "share": 0.005
+      },
+      {
+        "hex": "#A6A4A7",
+        "share": 0.003
+      }
+    ],
+    "footage": [
+      {
+        "hex": "#2D5383",
+        "share": 0.131
+      },
+      {
+        "hex": "#F7F6FA",
+        "share": 0.126
+      },
+      {
+        "hex": "#978E86",
+        "share": 0.068
+      },
+      {
+        "hex": "#D2CBC9",
+        "share": 0.046
+      },
+      {
+        "hex": "#5C9AEA",
+        "share": 0.045
+      },
+      {
+        "hex": "#87B8F7",
+        "share": 0.044
+      },
+      {
+        "hex": "#3F70B0",
+        "share": 0.035
+      },
+      {
+        "hex": "#D7E6FB",
+        "share": 0.021
+      }
+    ],
+    "accent": [
+      {
+        "hex": "#2D5283",
+        "share": 0.253
+      },
+      {
+        "hex": "#5999EA",
+        "share": 0.125
+      },
+      {
+        "hex": "#79B1F6",
+        "share": 0.102
+      },
+      {
+        "hex": "#3F71B0",
+        "share": 0.084
+      },
+      {
+        "hex": "#F9676C",
+        "share": 0.026
+      },
+      {
+        "hex": "#D79369",
+        "share": 0.017
+      }
+    ],
+    "flat_frames_share": 0.509,
+    "surface_style": "graph_paper"
+  },
+  "grading": {
+    "contrast_luma_span": 189.9,
+    "contrast_class": "high_punch",
+    "color_temp_bias": -19.4,
+    "temperature": "cool",
+    "saturation_median": 0.175,
+    "saturation_class": "desaturated",
+    "vignette_ratio": 1.05,
+    "vignette": "none",
+    "grain_floor": 0.41,
+    "grain": "clean",
+    "protect_skin_tones": true
+  },
+  "layout": {
+    "world_mode": "dual_world",
+    "flat_frames_share": 0.509,
+    "letterbox_top_frac": 0.0,
+    "letterbox_bottom_frac": 0.0,
+    "primary_text_band": "center_40_60",
+    "caption_zone_y_pct": 52,
+    "band_edge_density": {
+      "top_0_20": 1.26,
+      "upper_20_40": 6.84,
+      "center_40_60": 13.33,
+      "chest_60_80": 9.82,
+      "lower_80_100": 2.76
+    }
+  },
+  "typography": {
+    "font_preset": "editorial_sans",
+    "primary_font": "PlusJakartaSans",
+    "accent_font": "KaushanScript",
+    "heading_weight": 800,
+    "uppercase_titles": false,
+    "tracking_em": -0.03,
+    "evidence_tag": "INFERRED"
+  },
+  "captions": {
+    "archetype": "neon_accent_script",
+    "zone_y_pct": 52,
+    "max_words_per_line": 4,
+    "highlight_active_word": true,
+    "safe_margin_x_pct": 8,
+    "evidence_tag": "INFERRED"
+  },
+  "speech": {
+    "mode": "waveform_vad",
+    "words": null,
+    "wpm_overall": null,
+    "wpm_no_holds": null,
+    "wpm_tight": null,
+    "first_word_s": 0.12,
+    "pause_median_s": 0.14,
+    "pause_p90_s": 0.32,
+    "pauses_over_0_3_per_min": 9.7,
+    "holds_over_1s": 0,
+    "longest_pause_s": 0.46,
+    "talk_share": 0.681
+  },
+  "sound": {
+    "loudness": {
+      "lufs": -14.1,
+      "lra": 1.3,
+      "true_peak_dbtp": -0.4
+    },
+    "bed": {
+      "voice_dbfs": -12.3,
+      "block_s": 4.0,
+      "gaps": 31,
+      "confidence": "high",
+      "floor_lu_under_voice": 11.1,
+      "bed_lu_under_voice": 9.2,
+      "bed_share": 1.0
+    }
+  },
+  "sfx": {
+    "threshold_db": 14.0,
+    "cuts_checked": 9,
+    "cuts_total": 18,
+    "confidence": "low",
+    "at_cuts": 0.556,
+    "profile": "dry_clicks_and_pops",
+    "bands": {
+      "sub": {
+        "at_cuts": 0.0,
+        "elsewhere": 0.0,
+        "lift": 0.0,
+        "median_rise_db": 4.2
+      },
+      "mid": {
+        "at_cuts": 0.222,
+        "elsewhere": 0.037,
+        "lift": 0.186,
+        "median_rise_db": 9.9
+      },
+      "high": {
+        "at_cuts": 0.556,
+        "elsewhere": 0.175,
+        "lift": 0.381,
+        "median_rise_db": 14.8
+      }
+    }
+  },
+  "storytelling": {
+    "hook_cuts_per_min": 32.0,
+    "body_cuts_per_min": 20.6,
+    "hook_acceleration_ratio": 1.55,
+    "world_mode": "dual_world",
+    "mapping_rules": "Fill from visual sheets + narrative-architect"
+  },
+  "look": {
+    "type": "PENDING_VISUAL_SHEETS",
+    "layout": "PENDING_VISUAL_SHEETS",
+    "motion": "PENDING_VISUAL_SHEETS",
+    "transitions": "PENDING_VISUAL_SHEETS",
+    "devices": "PENDING_VISUAL_SHEETS",
+    "corrections": []
+  }
+}
