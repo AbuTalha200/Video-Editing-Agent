@@ -1,6 +1,6 @@
 # Multi-Source Reference Library — Google Antigravity Film (HIGHEST PRIORITY)
 
-Curated from **6 independent reference platforms** (**47 visual reference files total** in workspace: 22 freshly gathered external references in `projects/antigravity/assets/refs/` + 25 forensic sheets/stills in `The styles/27- Kinetic UI Motion/kinetic-ui-motion/reference/screenshots/`).
+Curated from **6 independent reference platforms** (**47 visual reference files total** in workspace: 22 freshly gathered external references in `projects/antigravity/assets/refs/` + 25 forensic sheets/stills in `projects/antigravity/style/reference/screenshots/`).
 
 ## Source 1 — Official Google Antigravity UI & Brand (`antigravity.google` & Docs)
 | Local File | Source URL | What We Studied & Extracted |
@@ -39,7 +39,7 @@ Curated from **6 independent reference platforms** (**47 visual reference files 
 | `apple-swiss-minimalist-ui-motion-design--1.png` through `-5.webp` | Blink.new / Pixeldarts / Lemo Swiss Motion | Razor-sharp Swiss grid discipline, hairline structural dividers, high weight contrast, and calm architectural spacing. |
 
 ## Source 6 — Forensic `kinetic-ui-motion` Reel Library (25 Saved Contact Sheets & 7-Frame Micro-Motion Strips)
-Located in `The styles/27- Kinetic UI Motion/kinetic-ui-motion/reference/screenshots/`:
+Located in `projects/antigravity/style/reference/screenshots/`:
 1. **`vishy_pinterest_*` (`@vishy_visuals`, 96.5/100 smoothness):** Dock click launch, 3-frame chromatic prism shimmer flash, 3D floating tilted card → Z-depth grid, light+bold display type.
 2. **`ext_claude_*` (`@madebyext`):** Pinpoint star bloom → greeting + **camera-tracked horizontal typing pan with velocity blur** → `0.88x` send button squash → cascading glowing code.
 3. **`illdari_swiss_*` (`@illdari`):** Swiss off-white canvas → oversized weight-contrast question → **continuous shape-morph chain** (cards → caret → search pill → black flip → 8-node radial constellation).

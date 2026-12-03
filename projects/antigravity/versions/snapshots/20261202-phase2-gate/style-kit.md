@@ -1,3 +1,6 @@
+> Historical snapshot — paths below refer to files removed on 2026-12-03.
+> The live reference set is `projects/antigravity/style/reference/`.
+
 # Style Kit — Google Antigravity × Kinetic UI Motion (Skill #27)
 
 Fuses forensic `kinetic-ui-motion` DNA (`The styles/27- Kinetic UI Motion/kinetic-ui-motion/reference/style-dna.json`) with exact live tokens measured from `antigravity.google`.

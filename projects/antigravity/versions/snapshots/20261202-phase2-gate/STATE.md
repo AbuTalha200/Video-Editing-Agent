@@ -1,3 +1,6 @@
+> Historical snapshot — paths below refer to files removed on 2026-12-03.
+> The live reference set is `projects/antigravity/style/reference/`.
+
 # Project State — `antigravity`
 
 - **Topic:** Google Antigravity (`antigravity.google`) — 20–25s 60fps Launch Motion Film
