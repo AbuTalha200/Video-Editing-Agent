@@ -2,6 +2,23 @@
 
 Agents in this pack work as separate skills. They do **not** rely on chat memory. Every agent reads its declared inputs from disk, writes outputs to its folder, and updates `STATE.md`. The Orchestrator validates outputs before advancing.
 
+## Render artefact (all agents)
+
+The build output is a **validated `FilmSpec` JSON**, rendered by `engine/`:
+
+```
+projects/<slug>/
+  film.json                        # canonical spec (validated, renderable)
+  film.draft.json                  # authoring copy while shots are still moving
+  film.render.json                 # receipt written by the renderer
+  render/output/final.mp4          # deliverable
+```
+
+Rules:
+- `film.json` must pass `npm run build-props` in `engine/` before any render.
+- Types live in `engine/src/schema.ts`; the contract is `shared/engine-contract.md`.
+- No agent writes per-style HTML for the main path (see `shared/renderer-fallback.md`).
+
 ## Project folder layout
 
 ```
@@ -57,7 +74,7 @@ projects/<slug>/
 | Creative Director | `script/*`, `style/style-kit.md`, brand kit | `scenes/scene-NN/direction-brief.md` |
 | Asset Hunter | `scenes/scene-NN/direction-brief.md` | `scenes/scene-NN/assets/*` |
 | Motion Designer | `direction-brief.md`, `assets/*`, `style/style-kit.md` | `scenes/scene-NN/variants/v1..v3/`, `selected.txt` |
-| Builder | `scenes/*/selected.txt`, `variants/*`, `audio/*`, `captions/*` | `render/output`, VideoHub project |
+| Builder | `scenes/*/selected.txt`, `variants/*`, `audio/*`, `captions/*` | `film.json`, `render/output/final.mp4`, `film.render.json` |
 | Music Agent | `brief/creative-brief.md`, user music folder | `music/shortlist.md`, `music/selected.md` |
 | SFX + Mixer | timeline, `music/selected.md`, user sfx folder | `sfx/*`, `audio/mix.wav`, `audio/mix-report.md` |
 | Caption Agent | `script/transcript.json`, `audio/voiceover.*` | `captions/*` |

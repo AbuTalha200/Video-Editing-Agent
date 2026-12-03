@@ -21,3 +21,13 @@ assets/footage/pexels-7262665-man-talking-9x16.mp4
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# ---- Remotion engine ----
+# Dependencies are installed per-machine (npm install); never commit them.
+engine/node_modules/
+# Render artefacts are large binaries; keep receipts but not the MP4s.
+engine/out/
+engine/public/api/film.json
+engine/.remotion/
+engine/py/out/
+engine/py/__pycache__/

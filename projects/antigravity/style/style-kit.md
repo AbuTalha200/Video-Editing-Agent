@@ -1,6 +1,6 @@
 # Style Kit — Google Antigravity × Kinetic UI Motion (Skill #27)
 
-Fuses forensic `kinetic-ui-motion` DNA (`The styles/27- Kinetic UI Motion/kinetic-ui-motion/reference/style-dna.json`) with exact live tokens measured from `antigravity.google`.
+Fuses forensic `kinetic-ui-motion` DNA (`projects/antigravity/style/reference/style-dna.json`) with exact live tokens measured from `antigravity.google`.
 
 ## Color Worlds (Dual Polarity — Signature Contrast Flips)
 - **World A — Antigravity Snow Light (Mission Control & Typography Beats):**
