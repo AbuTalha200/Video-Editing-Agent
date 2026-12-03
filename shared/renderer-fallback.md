@@ -1,30 +1,56 @@
-# Renderer Fallback (ffmpeg)
+# Renderer Fallback Order
 
-VideoHub is Windows-only. If it is missing or broken, use this fallback so the pipeline still finishes.
+Three renderers exist in this repo. Use them **in this order**.
 
-## When to use
-- VideoHub not installed, MCP server `videohub` unavailable, or the user is on Mac/Linux.
-- Say plainly that live preview and partial re-render are unavailable; the fallback renders the whole film.
+## 1. Remotion engine (default)
 
-## Approach
-1. Build each scene as a self-contained HTML page that follows `shared/editor-contract.md` (`window.renderOut(t)`).
-2. Render frame-exactly with headless Chrome + ffmpeg:
-   ```bash
-   # example: render frames 0..N at 30 fps
-   node tools/render_frames.js --html scene.html --fps 30 --dur 10 --out frames/
-   ffmpeg -y -framerate 30 -i frames/%06d.png -c:v libx264 -pix_fmt yuv420p scene.mp4
-   ```
-3. Concat scenes:
-   ```bash
-   ffmpeg -y -f concat -safe 0 -i concat.txt -c copy film.mp4
-   ```
-4. Mux audio:
-   ```bash
-   ffmpeg -y -i film.mp4 -i audio/mix.wav -c:v copy -c:a aac -b:a 192k -shortest final.mp4
-   ```
+`engine/` — TypeScript + Remotion + Three.js. This is the default for every new
+film and for anything the Builder assembles.
 
-## Rules
-- Keep frames pure functions of `t` so this fallback and VideoHub produce the same result.
-- Write output to `render/output/`.
-- Report the version and path; do not claim VideoHub features (live notes, partial render).
-- If `render_frames.js` is not present, generate it from the contract: load the page headlessly, call `renderOut(t)`, screenshot each frame.
+```bash
+cd engine
+npm run build-props -- <draft.json> --out public/api/film.json
+npm run render -- --spec public/api/film.json --out ../projects/<slug>/render/output/final.mp4
+```
+
+Pros: typed `FilmSpec`, real 3D, deterministic frames, frame-exact stills, local
+fonts, works offline, writes a `*.render.json` receipt.
+
+## 2. VideoHub (Windows-only host)
+
+If VideoHub and the `videohub` MCP server are available, you may still open a film
+in it for live notes and partial re-render. VideoHub plays pages that follow
+`shared/editor-contract.md` (`window.renderOut(t)`).
+
+Rule: VideoHub is for **preview and notes**. The authoritative output for delivery
+is still the Remotion render, unless the user explicitly asks for a VideoHub render.
+
+## 3. HyperFrames style skills (legacy, per-style)
+
+Packs under `The styles/` ship their own HyperFrames projects
+(`npx hyperframes render`). They remain valid and unchanged.
+
+Use them only when:
+
+- the user names a specific style pack and asks for its native pipeline, **or**
+- the effect genuinely cannot be expressed in the engine yet.
+
+Do not start a new film on this path. Do not fork a new renderer for a new style —
+extend `engine/src/schema.ts` instead (see `shared/engine-contract.md` §5).
+
+## 4. Raw ffmpeg (last resort)
+
+If all of the above are unavailable, build scenes as self-contained HTML following
+`shared/editor-contract.md` and render with `tools/render_frames.js` + ffmpeg.
+
+```bash
+node tools/render_frames.js --html scene.html --fps 30 --dur 10 --out frames/
+ffmpeg -y -framerate 30 -i frames/%06d.png -c:v libx264 -pix_fmt yuv420p scene.mp4
+```
+
+## Rules that apply to all four
+
+- Keep frames pure functions of `t`.
+- Never claim a render succeeded without checking the exit code and the output file.
+- Report which renderer was used and the output path.
+- Write output under `projects/<slug>/render/output/`.

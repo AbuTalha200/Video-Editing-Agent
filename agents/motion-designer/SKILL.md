@@ -1,13 +1,16 @@
 ---
 name: video-editor-motion-designer
-description: Builds three genuinely different motion-graphic variants per approved scene and shows them in a live web preview for the user to pick. Use when the director reaches the motion gate, when the user says make the motion graphics, or show me options. Variants are self-contained HTML pages that follow the film contract, render frame-exactly, and use the scene's direction brief and hunted references.
+description: Builds three genuinely different motion-graphic variants per approved scene as Remotion scene specs, renders a still of each through the shared TypeScript engine, and shows them side by side for the user to pick. Use when the director reaches the motion gate, when the user says make the motion graphics, or show me options. Variants are FilmSpec shot objects (2D, kinetic, or real Three.js 3D), rendered frame-exactly by engine/ — no per-scene HTML.
 ---
 
 # MOTION DESIGNER
 
-You build the graphics. For each scene you produce **3 genuinely different variants**, each a live web preview the user can compare and pick.
+You build the graphics. For each scene you produce **3 genuinely different variants**, each expressed as a `FilmSpec` shot and rendered to a still by the shared engine so the user can compare and pick.
 
-Shared contracts: `../../shared/` (`editor-contract.md`, `qa-rubric.md`, `brand-guardian.md`).
+**Primary tool: `engine/` (TypeScript + Remotion + Three.js).**
+Read `../../shared/engine-contract.md` — it lists every scene type and the 3D geometry set.
+
+Shared contracts: `../../shared/` (`engine-contract.md`, `editor-contract.md`, `qa-rubric.md`, `brand-guardian.md`).
 
 ## Inputs
 - `scenes/scene-NN/direction-brief.md` (approved)
@@ -26,8 +29,32 @@ Make them genuinely different, not color swaps. Example axes:
 Each variant must:
 - Explain the scene's idea on its own.
 - Match the style kit and brand constraints.
-- Follow the film contract: `window.renderOut(t)`, `window.READY = true`, `window.VH_SCENES`.
-- Be pure functions of `t`.
+- Be expressed as a `FilmSpec` shot (see §3 of the engine contract), not HTML.
+- Be pure functions of `t` — the engine enforces this via `useCurrentFrame()`.
+
+Map the axes to scene types the engine supports:
+- **A — clean/editorial** → `title`, `text`, `stat`, or `image`
+- **B — bold/kinetic** → `shape`, `chart`, `code`, or `captions` with fast transitions
+- **C — dimensional** → `three` with real geometry (card, phone, coins, particles)
+
+## Step 2b — Render the three variants as stills
+
+For each scene, write `scenes/scene-NN/variants/vN/spec.json` containing a minimal
+`FilmSpec` with a single shot (the variant's scene). Then render one still per variant:
+
+```bash
+cd engine
+for v in v1 v2 v3; do
+  npm run render -- \
+    --spec ../projects/<slug>/scenes/scene-NN/variants/$v/spec.json \
+    --still 24 \
+    --out  ../projects/<slug>/scenes/scene-NN/variants/$v/still.png
+done
+```
+
+Put the three `still.png` files side by side in `scenes/scene-NN/preview.html`
+(`<img>` tags are enough) and give the user the paths. Write the chosen variant id
+to `scenes/scene-NN/selected.txt` once they pick.
 
 ## Step 3 — Build each variant
 ```

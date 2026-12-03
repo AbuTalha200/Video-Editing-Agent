@@ -1,0 +1,47 @@
+{
+  "name": "@vea/engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Video Editing Agent \u2014 shared TypeScript + Remotion + Three.js render core used by every agent.",
+  "main": "src/index.ts",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "tsx scripts/render.ts",
+    "stills": "tsx scripts/stills.ts",
+    "build-props": "tsx scripts/build-props.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "typecheck": "tsc --noEmit",
+    "selftest": "tsx scripts/selftest.ts",
+    "build": "tsc --noEmit",
+    "demo": "tsx scripts/gen-demo.ts && tsx scripts/render.ts --spec public/api/film.json --scale 0.5 --crf 28 --out out/engine-demo.mp4",
+    "bridge": "python3 py/engine_bridge.py --render"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "@sparticuz/chromium": "158.0.0",
+    "gsap": "3.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.548",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.187.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
