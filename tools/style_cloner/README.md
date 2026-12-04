@@ -31,9 +31,14 @@ python3 tools/style_cloner/cloner.py compile-skill runs/creator --creator "Creat
 python3 tools/style_cloner/cloner.py selftest
 ```
 
-## Sub-Agents (under `agents/`)
-- `agents/forensic-analyzer` — 12-dimension measurement + 4-tier visual inspection sheets
-- `agents/narrative-architect` — hook architecture, retention rhythm & beat-to-visual storyboard
-- `agents/visual-compiler` — HTML5/Canvas stage compiler (12 scene templates, 8 transitions, 8 easing curves, 5 word-synced caption styles, bundled OFL fonts)
-- `agents/audio-cloner` — real repo SFX indexing + studio synth fallback + sidechain ducking + 2-pass EBU R128 mastering
-- `agents/style-clone-auditor` — independent adversarial reviewer & 18-metric Style Fidelity QA gate
+## How the single agent uses it (`SKILL.md`)
+
+One agent runs these commands itself — there are no sub-agents:
+
+| Agent phase | Command | What it gives |
+|---|---|---|
+| Style gate, Route B (reverse study) | `measure` / `batch` | 12-dimension measurement + 4-tier visual inspection sheets |
+| Style gate, Route B (packaging) | `compile-skill` | reusable `The styles/<slug>/skill.md` + style-dna.json + OFL fonts (style-only, no reference footage) |
+| Scene breakout | `compose` (optional) | HTML5/Canvas stage reference when studying a layout |
+| SFX gate | `audio` | real repo SFX indexing + studio synth fallback + sidechain ducking + 2-pass EBU R128 mastering |
+| After render (optional QA) | `compare` | 18-metric Style Fidelity Score (0–100) vs the reference |

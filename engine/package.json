@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Video Editing Agent \u2014 shared TypeScript + Remotion + Three.js render core used by every agent.",
+  "description": "Video Editing Agent \u2014 TypeScript + Remotion + Three.js render core used by the single video editor agent.",
   "main": "src/index.ts",
   "scripts": {
     "studio": "remotion studio src/index.ts",

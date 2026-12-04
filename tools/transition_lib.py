@@ -7,7 +7,7 @@ transitions with beat-timed defaults, *when to use / when to avoid* notes, paire
 SFX, plus every built-in ffmpeg xfade mode as a ready-to-run filter string.
 
 Zero third-party deps; reads the vendored `catalog.json` / `aliases.json` and
-`lib/xfade.js` in `agents/motion-pack/transitions/`. No network, no ffmpeg
+`lib/xfade.js` in `tools/motion-pack/transitions/`. No network, no ffmpeg
 required for listing — only when you actually render.
 
 Commands::
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TX = ROOT / "agents" / "motion-pack" / "transitions"
+TX = ROOT / "tools" / "motion-pack" / "transitions"
 CATALOG = TX / "catalog.json"
 ALIASES = TX / "aliases.json"
 XFADE_JS = TX / "lib" / "xfade.js"
@@ -48,7 +48,7 @@ PACK_TO_XFADE = {
 def _load() -> dict:
     if not CATALOG.is_file():
         sys.exit(f"transition catalog missing: {CATALOG}\n"
-                 "Re-vendor it: cp -r <motion-pack>/transitions agents/motion-pack/")
+                 "Re-vendor it: cp -r <motion-pack>/transitions tools/motion-pack/")
     return json.loads(CATALOG.read_text(encoding="utf-8"))
 
 
@@ -135,7 +135,7 @@ def cmd_list(args) -> int:
                      ",".join(e.get("tags", [])[:4])))
     rows.sort(key=lambda r: r[0].lower())
     w = max(len(r[0]) for r in rows) if rows else 10
-    print(f"{len(rows)} transitions  (from agents/motion-pack, MIT)\n")
+    print(f"{len(rows)} transitions  (from tools/motion-pack, MIT)\n")
     print(f"{'key'.ljust(w)}  {'backends':<9} {'free':>6} {'beats':>6}  name")
     print(f"{'-'*w}  {'-'*9} {'-'*6} {'-'*6}  {'-'*40}")
     for key, name, backends, ms, beats, tags in rows:
@@ -179,7 +179,7 @@ def cmd_show(args) -> int:
     mode = PACK_TO_XFADE.get(key)
     print(f"\nffmpeg   : " + (f"xfade transition={mode}" if mode
                               else "no direct xfade equivalent — render in the engine/GL"))
-    print(f"engine   : from agents/motion-pack/transitions/lib — tx-dom (DOM), tx-gl (WebGL), tx-three (three.js)")
+    print(f"engine   : from tools/motion-pack/transitions/lib — tx-dom (DOM), tx-gl (WebGL), tx-three (three.js)")
     return 0
 
 
