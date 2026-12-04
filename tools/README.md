@@ -1,5 +1,25 @@
 # Tools
 
+## earshot_bridge.py
+Wrapper for Earshot (code-rendered SFX). Stdlib-only; shells out to the
+`earshot` CLI when installed, raises a clear install hint when not.
+
+```bash
+pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
+python3 tools/earshot_bridge.py doctor
+python3 tools/earshot_bridge.py make "a soft whoosh" -o sfx/whoosh.wav
+```
+
+**It is wired into the audio pipeline, not just documented.** `tools/style_cloner/audio_engine.py`
+tries Earshot first for every storyboard SFX cue (`type: whoosh | boom | pop | chime | riser | …`), maps
+the type to plain words (`EARSHOT_WORDS`), caches each rendered sound per `(type, seed)`, and falls through
+to the real SFX library and then to the procedural synth only if Earshot is missing or a render fails.
+The mix report's cue sheet shows which source each cue took (`earshot:…` / a library path /
+`procedural_studio_synth:…`). Disable with `--no-earshot`.
+
+See `agents/earshot/README.md`. Without Earshot installed, `agents/sfx-mixer`
+falls back to RealSFX / user library / built-in synth.
+
 ## render_frames.js
 Frame-exact fallback renderer for when VideoHub is unavailable.
 

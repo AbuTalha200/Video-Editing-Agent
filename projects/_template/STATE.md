@@ -3,8 +3,16 @@
 updated: <ISO timestamp>
 phase: 0
 status: in-progress
-next_gate: style
+next_gate: reference-research
 blockers: none
+
+## Reference research (Phase 0c — required before style)
+- verdict: not-run            # not-run | ready | blocked
+- sources searched: 0
+- motion pieces watched: 0
+- files saved: 0
+- RESEARCH.md: references/RESEARCH.md
+- skipped by user: no
 
 ## Brief
 - goal:

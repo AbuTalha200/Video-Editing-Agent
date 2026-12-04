@@ -8,7 +8,7 @@ Every project folder has a `STATE.md`. Keep it current so a new session can resu
 updated: <ISO timestamp>
 phase: <0-10 name>
 status: <in-progress | waiting-on-user | blocked | done>
-next_gate: <style | script | direction-briefs | motion-selection | music | review | render | none>
+next_gate: <reference-research | style | script | direction-briefs | motion-selection | music | review | render | none>
 blockers: <none | list>
 
 ## Brief

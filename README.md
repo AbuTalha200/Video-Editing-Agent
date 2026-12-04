@@ -9,16 +9,22 @@ One typed `FilmSpec`, one renderer, one output. Every agent builds against it.
 
 Turns simple words into a finished video:
 
-1. Asks for a style (create new / reverse-engineer / pick existing) only when you didn't specify one.
-2. Cuts dead space, filler words, and repeated lines; produces a script with motion/3D placement annotations.
-3. Creative Director writes a per-scene direction brief (what each graphic must explain + how it should look). You approve.
-4. Asset Hunter searches free sources for references and saves links + licenses.
-5. Motion Designer builds **3 variants per scene**; you pick per scene in a live web preview.
-6. Music Agent shortlists 5 tracks; you pick one.
-7. SFX + Audio Mixer adds effects, ducks music, masters levels.
-8. Caption Agent generates editable captions.
-9. Optional Reviewer checks QA/accessibility.
-10. Render only when you say so — through `engine/` (Remotion → MP4), with VideoHub
+1. **Researches references first (Phase 0c, mandatory).** It searches the web across Pinterest, Dribbble, Behance,
+   LottieFiles, YouTube and more, *watches* at least six motion pieces, and measures them with **Moodreel** —
+   every finding tagged observed / derived / inferred, written to `references/RESEARCH.md`. No design happens
+   before this gate is `ready`.
+2. Asks for a style (create new / reverse-engineer / pick existing) only when you didn't specify one.
+3. Cuts dead space, filler words, and repeated lines; produces a script with motion/3D placement annotations.
+4. Creative Director writes a per-scene direction brief (what each graphic must explain + how it should look),
+   citing the measured research. You approve.
+5. Asset Hunter does a targeted hunt for the specific gaps the briefs name, saves links + licenses.
+6. Motion Designer builds **3 variants per scene**; you pick per scene in a live web preview.
+7. Music Agent shortlists 5 tracks; you pick one.
+8. SFX + Audio Mixer adds effects (Earshot code-rendered sounds and/or RealSFX
+   real recordings from your library), ducks music, masters levels.
+9. Caption Agent generates editable captions.
+10. Optional Reviewer checks QA/accessibility.
+11. Render only when you say so — through `engine/` (Remotion → MP4), with VideoHub
     preview and HyperFrames as fallbacks.
 
 ## The engine (shared by every agent)
@@ -56,10 +62,12 @@ ring, icosahedron, card, phone, coins, grid, particles.
 | Agent | Folder | Purpose |
 |---|---|---|
 | Orchestrator | `agents/orchestrator` | Entry point, gates, state, routing |
+| Reference Scout | `agents/reference-scout` | **Phase 0c** — broad web research, measure refs, ready/blocked gate |
+| Moodreel (vendored) | `agents/moodreel` | Style measurement + distillation into a code kit (creativity engine) |
 | Style Agent | `agents/style-agent` | Create a style or reverse-engineer a reference |
 | Editor | `agents/editor` | Cut dead space/fillers/repeats, transcript, annotations |
 | Creative Director | `agents/creative-director` | Scene selection + direction briefs + brand |
-| Asset Hunter | `agents/asset-hunter` | Free-source reference hunting + licenses |
+| Asset Hunter | `agents/asset-hunter` | Targeted free-asset hunt for brief gaps + licenses |
 | Motion Designer | `agents/motion-designer` | 3 variants per scene + live preview |
 | Builder | `agents/builder` | Assemble final composition |
 | Music Agent | `agents/music-agent` | 5-track shortlist + ducking |
@@ -76,6 +84,7 @@ ring, icosahedron, card, phone, coins, grid, particles.
 - `shared/qa-rubric.md` — cheap vs queue checks
 - `shared/brand-guardian.md` — brand consistency rules
 - `shared/licensing.md` — free-source + attribution rules
+- `shared/reference-research.md` — **the creativity gate**: quotas, measurement rules, `RESEARCH.md` contract
 - `shared/fallback-style.md` — default navy/orange style
 - `shared/editor-contract.md` — VideoHub film contract
 - `shared/engine-contract.md` — **the** FilmSpec contract + agent-to-command map
@@ -86,6 +95,11 @@ ring, icosahedron, card, phone, coins, grid, particles.
 See `INSTALL.md`. In short: copy the `agents/` and `shared/` folders into your
 Antigravity skills location, run `cd engine && npm install`, then say
 **"director, check my tools"**.
+
+Third-party skills (Earshot, RealSFX, Reanimate, Moodreel) are vendored under
+`agents/` with licences in `THIRD-PARTY-NOTICES.md`. Moodreel needs
+`pip install numpy scipy opencv-python-headless pillow`; Earshot is
+`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
 
 ## Golden rules
 

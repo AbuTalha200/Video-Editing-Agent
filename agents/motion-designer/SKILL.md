@@ -20,6 +20,19 @@ Shared contracts: `../../shared/` (`engine-contract.md`, `editor-contract.md`, `
 ## Step 1 — Read the brief
 Extract: the single idea, the must-show elements, the must-avoid, the acceptance criteria. If the brief is vague, stop and ask the Creative Director; do not guess.
 
+## Step 2a — Copy motion from a reference (Reanimate, when asked)
+If the user says "like this / copy this animation / same as X" and hands over
+a reference (website, screen recording, mp4/mov/webm, gif, Lottie), use
+**Reanimate** (`../reanimate`) first: it records the reference frame-by-frame,
+writes a motion spec (trigger, timing ±80 ms, easing, stagger), builds the
+clone, and verifies it frame-by-frame. Setup once with
+`bash ../reanimate/scripts/setup.sh` (needs Bun).
+
+Then port the proven spec into a `FilmSpec` shot (Step 2 below) so the final
+render still goes through `engine/`. Reanimate's output is CSS/GSAP/three.js —
+treat it as the measured motion contract, not the final renderer. Only clone
+what the user may use.
+
 ## Step 2 — Design 3 variants
 Make them genuinely different, not color swaps. Example axes:
 - **A — clean/editorial**: restrained type, precise spacing.

@@ -3,9 +3,14 @@
 
 Pure Python 3.8+ standard library + ffmpeg (zero mandatory numpy/scipy/soundfile).
 Features:
+  - SFX source ladder, first hit wins:
+      1. Earshot (github.com/Leonxlnx/earshot) - renders the words' sound in code,
+         CPU-only, when `earshot` is installed (see tools/earshot_bridge.py).
+      2. Real WAV/MP3 SFX libraries indexed from `The styles/**/sfx/`, `assets/Sfx/`,
+         and user folders, with round-robin variation (no robotic repeats).
+      3. Multi-layer stereo procedural fallback synthesizer.
   - Auto-indexes real WAV/MP3 SFX libraries from `The styles/**/sfx/`, `assets/Sfx/`,
     and user-provided folders with round-robin variation (no robotic repeats).
-  - Multi-layer stereo procedural fallback synthesizer when no sample matches.
   - Smooth sidechain music ducking (40ms attack / 280ms release) calibrated to
     `style-dna.json`'s measured `sound.bed.bed_lu_under_voice`.
   - Click-free 15ms-faded punch-word music `drops`.
@@ -107,6 +112,130 @@ def index_sfx_library(search_dirs):
                     if any(k in stem for k in keys):
                         buckets[cat].append(fp)
     return dict(buckets)
+
+
+EARSHOT_WORDS = {
+    "boom": "a deep cinematic sub boom impact",
+    "impact": "a heavy cinematic hit with a tail",
+    "drop": "a low drop hit on the beat",
+    "thump": "a short dull thump",
+    "whoosh": "a soft fast whoosh",
+    "swish": "a quick airy swish",
+    "riser": "a rising tension build riser",
+    "pop": "a small round ui pop",
+    "click": "a crisp ui click",
+    "ding": "a soft bright notification ding",
+    "chime": "a warm notification chime",
+    "glitch": "a short digital glitch bleep",
+    "typing": "fast quiet keyboard typing",
+    "tick": "a tiny clock tick",
+    "swoosh": "a smooth motion swoosh",
+}
+
+
+def earshot_install_hint() -> str:
+    return 'pip install "earshot @ git+https://github.com/Leonxlnx/earshot"'
+
+
+def find_earshot():
+    """Return an importable earshot_bridge module, or None. Never raises."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.abspath(os.path.join(here, "..", ".."))
+    tools_dir = os.path.join(repo_root, "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    try:
+        import earshot_bridge  # type: ignore
+
+        if earshot_bridge.available():
+            return earshot_bridge
+    except Exception:
+        pass
+    return None
+
+
+def earshot_render_sfx(bridge, kind: str, seed: int, cache_dir: str):
+    """Ask Earshot to make this sound, decode it, return [L,R,...] float PCM or None.
+
+    Cached per (kind, seed) so a 40-cue timeline only renders each sound once.
+    """
+    key = re.sub(r"[^a-z0-9_]+", "_", kind.lower()).strip("_") or "fx"
+    path = os.path.join(cache_dir, f"earshot_{key}_{seed}.wav")
+    if not os.path.exists(path):
+        words = EARSHOT_WORDS.get(kind.lower(), f"a {kind} sound effect")
+        try:
+            bridge.Earshot().make(words, path, seed=seed)
+        except Exception:
+            return None
+        if not os.path.exists(path):
+            return None
+    pcm = read_wav_any(path)
+    if pcm is None:
+        return None
+    rate, ch, samples = pcm
+    frames = len(samples) // ch
+    if frames == 0 or rate <= 0:
+        return None
+    if rate == SR and ch == 2:
+        return samples
+    # Resample (linear) to the engine rate and spread mono -> stereo.
+    out = [0.0] * (int(frames * SR / rate) * 2)
+    ratio = rate / SR
+    n_out = len(out) // 2
+    for i in range(n_out):
+        pos = i * ratio
+        j = int(pos)
+        frac = pos - j
+        k = min(j + 1, frames - 1)
+        for c in range(2):
+            cc = c if ch > 1 else 0
+            s0 = samples[j * ch + cc]
+            s1 = samples[k * ch + cc]
+            out[2 * i + c] = s0 + (s1 - s0) * frac
+    return out
+
+
+def read_wav_any(path: str):
+    """Read a WAV of any common bit depth as (rate, channels, float samples). None on failure.
+
+    Earshot writes 24-bit PCM by default; Python's wave reads 8/16/24/32-bit PCM.
+    """
+    try:
+        with wave.open(path, "rb") as wf:
+            ch = wf.getnchannels()
+            width = wf.getsampwidth()
+            rate = wf.getframerate()
+            raw = wf.readframes(wf.getnframes())
+    except Exception:
+        return None
+    if ch < 1 or not raw:
+        return None
+    frame_bytes = width * ch
+    raw = raw[: len(raw) - (len(raw) % frame_bytes)] if frame_bytes else raw
+    out = []
+    if width == 1:
+        out = [(b - 128) / 128.0 for b in raw]
+    elif width == 2:
+        arr = array.array("h")
+        arr.frombytes(raw)
+        if sys.byteorder == "big":
+            arr.byteswap()
+        out = [v / 32768.0 for v in arr]
+    elif width == 3:
+        for i in range(0, len(raw), 3):
+            v = raw[i] | (raw[i + 1] << 8) | (raw[i + 2] << 16)
+            if v & 0x800000:
+                v -= 0x1000000
+            out.append(v / 8388608.0)
+    elif width == 4:
+        arr = array.array("i")
+        arr.frombytes(raw)
+        if sys.byteorder == "big":
+            arr.byteswap()
+        out = [v / 2147483648.0 for v in arr]
+    else:
+        return None
+    return rate, ch, out
 
 
 def synth_studio_sfx(kind: str, seed: int = 1):
@@ -316,7 +445,7 @@ def master_two_pass_loudnorm(ff: str, raw_wav: str, out_wav: str, target_lufs: f
     return False
 
 
-def mix_audio(style_path: str, storyboard_path: str, out_wav: str, report_path: str = None, extra_sfx_dirs=None):
+def mix_audio(style_path: str, storyboard_path: str, out_wav: str, report_path: str = None, extra_sfx_dirs=None, use_earshot: bool = True):
     ff = find_ffmpeg()
     style = json.load(open(style_path)) if style_path and os.path.exists(style_path) else {}
     sb = json.load(open(storyboard_path))
@@ -381,14 +510,29 @@ def mix_audio(style_path: str, storyboard_path: str, out_wav: str, report_path: 
                 mix[2 * f] += m_pcm[2 * mf] * g
                 mix[2 * f + 1] += m_pcm[2 * mf + 1] * g
 
-    # 3. SFX cues (real repo WAVs with round-robin variation -> studio synth fallback)
+    # 3. SFX cues: Earshot -> real repo WAVs (round-robin) -> studio synth fallback
     sfx_events = sb.get("sfx") or []
+    earshot = find_earshot() if use_earshot else None
+    earshot_cache_dir = os.path.join(tempfile.gettempdir(), "stylecloner-earshot")
+    earshot_enabled = bool(earshot and sfx_events)
+    if earshot_enabled:
+        os.makedirs(earshot_cache_dir, exist_ok=True)
+        print(f"SFX source 1: Earshot is installed ({earshot.__file__}); "
+              "rendering cues from words, falling back per cue if it fails.")
     for idx_ev, ev in enumerate(sfx_events):
         t_s = float(ev.get("time", 0.0))
         kind = str(ev.get("type", "pop")).lower()
         gain = float(ev.get("gain", 0.72))
+        pcm = None
+        src_label = None
+        if earshot_enabled:
+            pcm = earshot_render_sfx(earshot, kind, 101 + idx_ev, earshot_cache_dir)
+            if pcm:
+                pk = max((abs(v) for v in pcm), default=1.0)
+                pcm = [v * (0.85 / max(pk, 0.05)) for v in pcm]
+                src_label = f"earshot:{EARSHOT_WORDS.get(kind, kind)}"
         candidates = sfx_index.get(kind, [])
-        if candidates:
+        if pcm is None and candidates:
             chosen = candidates[rr_cursor[kind] % len(candidates)]
             rr_cursor[kind] += 1
             if chosen not in sfx_pcm_cache:
@@ -398,7 +542,7 @@ def mix_audio(style_path: str, storyboard_path: str, out_wav: str, report_path: 
                 sfx_pcm_cache[chosen] = [v * norm for v in raw_s]
             pcm = sfx_pcm_cache[chosen]
             src_label = os.path.relpath(chosen, repo_root) if chosen.startswith(repo_root) else os.path.basename(chosen)
-        else:
+        if pcm is None:
             pcm = synth_studio_sfx(kind, seed=101 + idx_ev)
             src_label = f"procedural_studio_synth:{kind}"
 
@@ -433,11 +577,17 @@ def mix_audio(style_path: str, storyboard_path: str, out_wav: str, report_path: 
             shutil.copy2(raw_wav, out_wav)
         post_m = measure_ebur128(ff, out_wav)
 
+    EARSHOT_REPORT = (
+        "on"
+        if earshot_enabled
+        else ("off (--no-earshot)" if not use_earshot else "not installed - " + earshot_install_hint())
+    )
     rep_lines = [
         "# StyleClone v3 Audio Mix & Master Report",
         "",
         f"- **Output:** `{out_wav}` ({total_sec:.2f}s, 48kHz stereo PCM16)",
         f"- **Voiceover:** `{vo_path or 'none'}`",
+        f"- **Earshot SFX:** `{EARSHOT_REPORT}`",
         f"- **Music Bed:** `{music_used}` (sidechain duck target: `-{target_duck_db:.1f} dB` under voice, 40ms/280ms; punch-word drops: {len(drops)})",
         f"- **Target Loudness:** `{target_lufs:.1f} LUFS` / `{target_tp:.1f} dBTP` | Two-pass loudnorm: `{mastered}`",
         f"- **Pre-Master EBU R128:** `{pre_m.get('lufs')} LUFS`, LRA `{pre_m.get('lra')} LU`, Peak `{pre_m.get('true_peak_dbtp')} dBTP`",
@@ -467,8 +617,9 @@ def main():
     ap.add_argument("--out", required=True, help="Output mastered WAV path")
     ap.add_argument("--report", help="Optional mix-report.md path")
     ap.add_argument("--sfx-dir", action="append", help="Additional SFX folder(s)")
+    ap.add_argument("--no-earshot", action="store_true", help="Skip Earshot and use library/synth SFX only")
     a = ap.parse_args()
-    mix_audio(a.style, a.storyboard, a.out, a.report, a.sfx_dir)
+    mix_audio(a.style, a.storyboard, a.out, a.report, a.sfx_dir, use_earshot=not a.no_earshot)
 
 
 if __name__ == "__main__":

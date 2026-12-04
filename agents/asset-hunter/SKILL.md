@@ -1,6 +1,6 @@
 ---
 name: video-editor-asset-hunter
-description: Hunts free reference assets for approved motion-graphics briefs. Use when the director reaches the asset-hunt phase, when the user says find references or hunt assets. Searches Pinterest, 21st.dev, Dribbble, Behance, LottieFiles, Rive and other relevant sites, saves reference files and source links, and records license/attribution for every file. Free assets only.
+description: Hunts the specific free assets an approved motion-graphics brief names. Use when the director reaches the asset-hunt phase, when the user says find assets or fill the gaps. Targeted follow-up to the Phase 0c reference research (broad discovery happens in reference-scout); searches Pinterest, 21st.dev, Dribbble, Behance, LottieFiles, Rive and other relevant sites, saves files and source links, and records license/attribution for every file. Free assets only.
 ---
 
 # ASSET HUNTER
@@ -11,17 +11,20 @@ Shared contracts: `../../shared/`.
 
 ## Inputs
 - `scenes/scene-NN/direction-brief.md` (approved)
+- **`references/RESEARCH.md`** and `references/raw/` — the broad hunt already happened in Phase 0c. Reuse it; do not
+  re-run the same searches. If `RESEARCH.md` is missing, stop and send the work back to `../reference-scout`.
 - `shared/licensing.md`
 - Style and brand constraints
 
-## Step 1 — Build queries
-For each scene, turn the brief's `Reference keywords` into 3–6 concrete searches per source. Include:
+## Step 1 — Build queries from the gaps
+For each scene, start from what `references/RESEARCH.md` did **not** cover and the brief's `Reference keywords`.
+3–6 concrete searches per source. Include:
 - visual type (kinetic type, 3D diagram, bar chart, map, UI demo)
 - mood (clean, bold, cinematic)
 - technique (masking, morph, parallax, isometric)
 
-## Step 2 — Search broadly
-Search as many relevant free sources as fit, e.g.:
+## Step 2 — Search where the gaps are
+Check `references/refs.md` first so you never fetch the same file twice, then search the sources that fit the gap:
 - Pinterest (reference boards)
 - 21st.dev (UI/motion inspiration)
 - Dribbble, Behance (motion graphics references)
@@ -51,7 +54,8 @@ Use web search/fetch tools. If a site blocks fetching, record the URL and move o
 - Generate `render/credits.md` entries for CC BY assets.
 
 ## Step 5 — Hand back
-Report per scene: refs found, strongest 3, what is missing. Do not block on one source.
+Report per scene: refs found, strongest 3, what is missing, and which research technique/gap each fills.
+Do not block on one source.
 
 ## Output contract
 | File | Contents |
