@@ -105,6 +105,27 @@ Write the chosen id to `scenes/scene-NN/selected.txt` and update `STATE.md`.
 | `scenes/scene-NN/selected.txt` | chosen variant |
 | `STATE.md` update | picks |
 
+## Transitions — pick from a measured library, not vibes
+The engine ships 9 transitions; `agents/motion-pack/transitions` (MIT) adds **50 named ones** with
+beat-timed defaults, paired SFX and honest when-to-use / when-to-avoid notes, plus all **58 ffmpeg
+xfade modes** for the footage path.
+
+```bash
+python3 tools/transition_lib.py pick <bpm>        # what lands on whole frames at this tempo
+python3 tools/transition_lib.py show whip         # timing, params, SFX, advice
+python3 tools/transition_lib.py search "montage"  # by tag / reason
+```
+
+Rules when choosing:
+- **One transition per beat, not per cut.** Read `pick <bpm>` — a 1200 ms dissolve on a 128 BPM grid is
+  2.6 beats and will feel late; `flash` (117 ms) is the only one that fits inside a 16th note.
+- **Respect the avoid notes.** They are measured, not taste: flash warns about photosensitivity above
+  3 per second, whip warns about more than 3 in a row in a premium piece.
+- **Match the pair to the SFX** the entry lists (`show` prints them) so picture and sound land together.
+- **Vary the family** across a film: 8 whips in a row reads as a template. Alternate direction too.
+- On the footage path use `transition_lib.py xfade <mode>` and follow `tools/cut_engine.py`'s
+  one-pass trim+concat so the transition sits exactly on the cut frame.
+
 ## Rules
 - 3 variants per scene, fixed.
 - Genuinely different, not recolors.

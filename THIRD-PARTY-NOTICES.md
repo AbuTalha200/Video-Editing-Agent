@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repo vendors four upstream skills. Their licences apply to the vendored files only; the rest of this repo
+This repo vendors five upstream skills. Their licences apply to the vendored files only; the rest of this repo
 keeps its own terms. Upstream code is never modified except for the repo-integration notes in each skill's
 `README.md` (Earshot, RealSFX and Moodreel keep their upstream README as `README.upstream.md` / `LICENSE.upstream`).
 
@@ -47,3 +47,18 @@ keeps its own terms. Upstream code is never modified except for the repo-integra
   examples upstream is separately licensed and is not vendored here.
 - Moodreel renders pages with Puppeteer/Chrome; it does not bundle fonts or media from references. Styles are
   grammar (palette logic, motion, composition rules), not the reference's content.
+
+## Motion-pack transitions — `agents/motion-pack/transitions/`
+
+- **Upstream:** https://github.com/ANVEAI/motion-pack — ANVE (Anveshana Futurecorp Pvt Ltd), MIT License
+  (see `LICENSE.upstream`)
+- **Vendored:** `transitions/` — `lib/` (registry, GLSL shaders, DOM back-ends, three.js pass, xfade map),
+  `catalog.json`, `aliases.json`, `README.md`, `tests/`, `tools/`, `examples/`, `demo.html`
+- **Not vendored:** `renders/` (29 MB of demo MP4s and contact sheets), plus the rest of motion-pack
+  (sfx, music, cuts, templates, blender) — only the transitions module is used here
+- **Scale:** 50 named transitions, 49 visual (26 exact DOM back-ends, 23 WebGL + DOM approximation),
+  58 ffmpeg xfade modes, 146 aliases
+- **Licence note from upstream:** all GLSL and JS is theirs; gl-transitions.com (MIT) was read for
+  vocabulary but nothing is vendored from it. No media files are used by the module.
+- The pack's own `sfx/` ids are referenced by each transition's `sfx` field; those sounds are not
+  vendored, so treat them as names to fulfil with Earshot/RealSFX rather than paths that exist here.

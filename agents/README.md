@@ -25,5 +25,6 @@
 | 21 | Reanimate (optional, vendored) | `agents/reanimate` | 5 (copy motion from a reference) |
 | 22 | Reference Scout (creativity gate) | `agents/reference-scout` | 0c (research before design) |
 | 23 | Moodreel (vendored, creativity engine) | `agents/moodreel` | 0c + 1 (measure & distill) |
+| 24 | Motion-pack transitions (vendored) | `agents/motion-pack` | 5 (50 transitions + 58 xfade) |
 
 Shared contracts live in `shared/`. Project template lives in `projects/_template/`. StyleClone v3 engine lives in `tools/style_cloner/`. Third-party licences: `THIRD-PARTY-NOTICES.md`.

@@ -44,6 +44,24 @@ python3 tools/cut_engine.py to-film --plan script/cleaned-timeline.json \
 - `--dry-run` prints the ffmpeg filter graph without encoding; every run reports drift vs the plan.
 - Verified: 7.00 s source with two 1.2 s silences → 4.97 s cut, drift +0.01 s, 0 silences left.
 
+## transition_lib.py
+The transition vocabulary, offline. Reads the vendored motion-pack catalog (MIT): **50 named
+transitions** with beat-timed defaults, paired SFX and when-to-use / when-to-avoid advice, plus all
+**58 ffmpeg xfade modes**. No deps, no network.
+
+```bash
+python3 tools/transition_lib.py list                  # all 50, with free-time + beats
+python3 tools/transition_lib.py show whip             # timing, params, SFX, advice, xfade mapping
+python3 tools/transition_lib.py search "beat drop"    # by tag / reason / text
+python3 tools/transition_lib.py pick 128              # what lands on whole frames at 128 BPM
+python3 tools/transition_lib.py xfade circleopen --duration 0.5 --offset 2.25
+```
+
+The last one prints a ready filter: `[0:v][1:v]xfade=transition=circleopen:duration=0.5000:offset=2.2500[v]`.
+Verified by rendering circleopen / hblur / pixelize through ffmpeg — each produced a 5.5 s clip with a
+visible mid-transition frame. The engine's own 9 transitions stay where they are; this is the vocabulary
+the Motion Designer picks from and the ffmpeg recipes for the footage path.
+
 ## render_frames.js
 Frame-exact fallback renderer for when VideoHub is unavailable.
 

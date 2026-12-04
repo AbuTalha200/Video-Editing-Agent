@@ -68,6 +68,10 @@ isolated by pauses (so "to like focus" keeps its "like"), repeated words keep th
 Override with `--noise-db`, `--min-silence`, `--handles`, `--no-fillers`, `--no-repeats`.
 If `ffprobe` is missing, the tool falls back to reading `ffmpeg -i` — it still works.
 
+**Crossfades between kept clips:** `python3 tools/transition_lib.py xfade <mode> --duration 0.4 --offset <s>`
+prints the `xfade` filter string; `transition_lib.py pick <bpm>` tells you which length lands on the beat.
+A hard cut is the default and usually right — add a dissolve only where time passes or a section ends.
+
 **A cut must never change meaning.** If a detected cut removes a word the sentence needs, edit the plan
 (or pass `--handles 0.12`), re-render, and say what you changed.
 

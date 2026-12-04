@@ -69,7 +69,7 @@ ring, icosahedron, card, phone, coins, grid, particles.
 | Editor | `agents/editor` | Cut dead space/fillers/repeats (real render), transcript, annotations |
 | Creative Director | `agents/creative-director` | Scene selection + direction briefs + brand |
 | Asset Hunter | `agents/asset-hunter` | Targeted free-asset hunt for brief gaps + licenses |
-| Motion Designer | `agents/motion-designer` | 3 variants per scene + live preview |
+| Motion Designer | `agents/motion-designer` | 3 variants per scene + live preview, picks from 50 measured transitions |
 | Builder | `agents/builder` | Assemble final composition |
 | Music Agent | `agents/music-agent` | 5-track shortlist + ducking |
 | SFX + Mixer | `agents/sfx-mixer` | Sound effects + audio master |
@@ -98,7 +98,7 @@ See `INSTALL.md`. In short: copy the `agents/` and `shared/` folders into your
 Antigravity skills location, run `cd engine && npm install`, then say
 **"director, check my tools"**. To edit footage, say **"edit this and cut the dead space: <path>"**.
 
-Third-party skills (Earshot, RealSFX, Reanimate, Moodreel) are vendored under
+Third-party skills (Earshot, RealSFX, Reanimate, Moodreel, motion-pack transitions) are vendored under
 `agents/` with licences in `THIRD-PARTY-NOTICES.md`. Moodreel needs
 `pip install numpy scipy opencv-python-headless pillow`; Earshot is
 `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
