@@ -70,7 +70,7 @@ Every pack above predates `engine/` (TypeScript + Remotion + Three.js), which is
 now the shared render core for the whole agent system. The packs remain valid as
 native HyperFrames pipelines and as design references. Porting a pack means
 teaching its build script to emit a `FilmSpec` instead of HTML — see
-`shared/engine-contract.md`.
+`docs/engine-contract.md`.
 
 Quick find
 ----------

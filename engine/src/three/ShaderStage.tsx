@@ -1,7 +1,7 @@
 /**
  * GLSL shader stage.
  *
- * A second language in the core: every agent can request a `shader` scene and the
+ * A second language in the core: the agent can request a `shader` scene and the
  * engine compiles raw GLSL ES (fragment + vertex) on the GPU through three.js.
  * Used for gradient meshes, noise fields, light leaks, liquid/glass backgrounds —
  * the things CSS and SVG cannot do, without pulling in another library.

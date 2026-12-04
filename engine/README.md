@@ -1,10 +1,10 @@
 # engine/ — Video Editing Agent render core
 
 **TypeScript + Remotion + Three.js + GLSL + Python bridge.**
-One typed contract (`FilmSpec`), one renderer, one output — used by every agent.
+One typed contract (`FilmSpec`), one renderer, one output — used by the single video editor agent.
 
 This folder is *not* a style skill. Style packs under `The styles/` are optional
-recipes; this is the machine they all run on.
+recipes; this is the machine the agent runs on.
 
 ---
 
@@ -75,7 +75,7 @@ engine/
     three/ThreeStage.tsx    declarative three.js object compiler
     three/ShaderStage.tsx   raw GLSL shader stage
   scripts/
-    render.ts            the render CLI all agents call
+    render.ts            the render CLI the agent calls
     build-props.ts       draft -> validated FilmSpec
     browser.ts           Chrome + NSS/NSPR resolution (root-free)
     doctor.ts, selftest.ts, gen-demo.ts
@@ -100,7 +100,7 @@ engine/
 Transitions: `fade`, `slideLeft`, `slideUp`, `wipeRight`, `iris`, `zoomBlur`,
 `whip`, `flash`.
 
-Full field reference: `../shared/engine-contract.md`.
+Full field reference: `../docs/engine-contract.md`.
 
 ---
 

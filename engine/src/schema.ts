@@ -1,10 +1,9 @@
 /**
- * FilmSpec — the single typed contract shared by every agent.
+ * FilmSpec — the single typed contract for the video editor agent.
  *
- * Before this file, each agent handed off free-form markdown and each style skill
- * invented its own renderer. Now: Orchestrator -> Creative Director -> Motion
- * Designer -> Builder all read and write ONE validated TypeScript schema, and the
- * Remotion engine renders it. Anything invalid fails at build time, not at render.
+ * Before this file, each style skill invented its own renderer. Now the agent
+ * reads and writes ONE validated TypeScript schema, and the Remotion engine
+ * renders it. Anything invalid fails at build time, not at render.
  *
  * Validate with:  npm run build-props -- <spec.json>
  */

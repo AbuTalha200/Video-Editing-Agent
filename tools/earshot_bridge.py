@@ -4,7 +4,7 @@
 Earshot (https://github.com/Leonxlnx/earshot, MIT) makes sound effects for
 coding agents: ask in plain words, it renders a new take from a catalogue of
 922 designs in code, on CPU, with no audio model and no network. This repo's
-``agents/sfx-mixer`` and ``tools/style_cloner/audio_engine.py`` can call it
+the video editor agent and ``tools/style_cloner/audio_engine.py`` can call it
 when it is installed, and fall back to their own procedural synth / user
 library when it is not.
 

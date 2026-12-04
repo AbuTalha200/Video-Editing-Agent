@@ -1,26 +1,36 @@
 # Install
 
-## 1. Copy the agents into Antigravity's skills folder
+One agent, one skill folder: this repo. `SKILL.md` at the root is the whole agent;
+`tools/` and `engine/` are its hands and render core.
 
-Antigravity uses markdown skill files. Create a `video-editor-agent` folder in your skills directory and copy the agents and shared contracts into it.
+## 1. Put the agent where your skills live
 
-**Windows (PowerShell), run inside `E:\Video Editor Agent`:**
-```powershell
-$s = "$HOME\.antigravity\skills\video-editor-agent"
-New-Item -ItemType Directory -Force $s | Out-Null
-Copy-Item -Recurse -Force .\agents $s
-Copy-Item -Recurse -Force .\shared $s
-```
-
-If your Antigravity build uses a different skills root, point `$s` at it.
+Point Antigravity (or your agent) at this folder, or copy it into your skills
+directory:
 
 **Mac / Linux:**
 ```bash
-mkdir -p ~/.antigravity/skills/video-editor-agent
-cp -R agents shared ~/.antigravity/skills/video-editor-agent/
+mkdir -p ~/.antigravity/skills/video-editor
+cp -R SKILL.md tools engine docs "The styles" ~/.antigravity/skills/video-editor/
 ```
 
-## 2. Install the render engine (TypeScript + Remotion + Three.js)
+**Windows (PowerShell), run inside the repo:**
+```powershell
+$s = "$HOME\.antigravity\skills\video-editor"
+New-Item -ItemType Directory -Force $s | Out-Null
+Copy-Item -Recurse -Force .\SKILL.md, .\tools, .\engine, .\docs, ".\The styles" $s
+```
+
+Keeping the repo itself as the skill folder works too — `projects/` then lives
+next to the agent, which is the simplest setup.
+
+> Only the root `SKILL.md` is the workflow agent. Any `SKILL.md` files under
+> `tools/` are upstream tool manuals vendored with Earshot/RealSFX/Moodreel/
+> Reanimate/Agent-Reach — they are not extra editing agents. If your skill loader
+> auto-discovers nested skills and you want strictly one entry, point it at the
+> root `SKILL.md` only.
+
+## 2. Render engine (TypeScript + Remotion + Three.js)
 
 ```bash
 cd engine
@@ -29,23 +39,20 @@ npm run typecheck    # expect 0 errors
 ```
 
 The engine bundles its own Chromium (`@sparticuz/chromium`) and ffmpeg
-(`@ffmpeg-installer/ffmpeg`), so you do **not** need root, a system browser
-install, or a network connection at render time.
+(`@ffmpeg-installer/ffmpeg`) — no root, no system browser, no network at render time.
 
 Smoke test:
 ```bash
 npm run render -- --spec public/api/film.json --still 60 --out out/check.png
 ```
 
-## 3. Install the tools
+## 3. Core tools
 
 Required:
 - Node.js 22+
-- ffmpeg + ffprobe (optional if you use `engine/`, which bundles its own)
-- Python 3.8+
-- whisper-cli + model (captions and speech timing; optional)
-- Edge or Chrome (only needed for the legacy HyperFrames/VideoHub path)
-- VideoHub with MCP server `videohub` (Windows 10/11; optional fallback via ffmpeg)
+- Python 3.10+
+- ffmpeg + ffprobe (the engine bundles its own; system ffmpeg is used by the cut/mix tools)
+- whisper-cli + model (optional — transcript, word timings, captions)
 
 Windows one-liners:
 ```powershell
@@ -54,72 +61,78 @@ winget install -e --id Gyan.FFmpeg
 winget install -e --id Python.Python.3.12
 ```
 
-### 3b. Earshot, RealSFX, Reanimate, Moodreel (vendored skills in `agents/`)
+### 3a. agent-reach — internet references while designing scenes
 
-Earshot, RealSFX and Reanimate are optional — the repo works without them (SFX
-falls back to the built-in synth + your library; motion is designed from
-scratch). **Moodreel is strongly recommended**: it powers the mandatory Phase 0c
-reference gate and the Style Agent's measurement.
+Vendored at `tools/agent-reach/` (from [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach), MIT).
+The agent uses it in Phase 3 to pull real references (web search, YouTube
+subtitles, GitHub, Reddit…) before writing each scene.
 
-**Earshot** (`agents/earshot`) — code-rendered SFX from words, no library needed.
-Python 3.10+, CPU-only. Install from GitHub (the PyPI name is taken):
+```bash
+pip install ./tools/agent-reach
+agent-reach setup            # installs/tests the channel tools it needs
+agent-reach channels         # what each channel can do
+agent-reach doctor --text    # status
+```
+
+Read-only: it never posts, and it never logs in for you — channels that need a
+login are opened by you (`agent-reach login <channel>`), or skipped with public
+results. If agent-reach is unavailable, the agent falls back to its own web tools.
+
+### 3b. Optional sound & style tools
+
+**Earshot** (`tools/earshot`) — code-rendered SFX from words, no library needed:
 ```bash
 pip install "earshot @ git+https://github.com/Leonxlnx/earshot"
-pip install "earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot"  # optional: listening + MCP
-earshot doctor
 python3 tools/earshot_bridge.py doctor
 ```
 
-**RealSFX** (`agents/real-sfx`) — real recorded SFX from your own library.
-Python 3.9+ + ffmpeg/ffprobe (already required above):
+**RealSFX** (`tools/real-sfx`) — real recorded SFX from your own library:
 ```bash
-cd agents/real-sfx
-python scripts/setup.py check            # what is missing?
-python scripts/setup.py init --uisfx     # 78 CC0 UI cues, no library needed yet
+cd tools/real-sfx
+python scripts/setup.py check
+python scripts/setup.py init --uisfx     # 78 CC0 UI cues to start
 python scripts/setup.py init --library main="D:/Sounds/SFX" --index
 ```
 
-**Reanimate** (`agents/reanimate`) — copy any animation from any video/website
-as code. Needs [Bun](https://bun.sh) (first run downloads Chromium + ffmpeg, ~250 MB):
-```bash
-bash agents/reanimate/scripts/setup.sh   # prints "ready"
-```
-
-**Moodreel** (`agents/moodreel`) — measures references and distills styles into
-code kits; powers the mandatory reference-research gate. Python 3.11+, ffmpeg,
-and (for rendering only) Node 20+:
+**Moodreel** (`tools/moodreel`) — style measurement + 59-style vocabulary
+(recommended for reverse-engineering):
 ```bash
 pip install numpy scipy opencv-python-headless pillow
-python3 agents/moodreel/run.py styles                # lists 59 built-in styles
-npm ci                                              # optional: only to render MP4s
+python3 tools/moodreel/run.py styles
 ```
-No network is needed at runtime; it renders pages in local Chrome/Puppeteer.
 
-## 3c. A note on the reference-first rule
+**Reanimate** (`tools/reanimate`) — copy an animation from a reference as code
+(needs [Bun](https://bun.sh)):
+```bash
+bash tools/reanimate/scripts/setup.sh
+```
 
-Every **motion-graphics or restyle** project runs **Phase 0c — Reference research** before any style or
-creative-direction work. A plain **cut** job (just tighten footage) skips it — the job type is set in Phase 0
-and recorded in `STATE.md` (`shared/job-types.md`). The agent
-hunts the web, watches motion, and measures with Moodreel; the results go to `references/RESEARCH.md` with a
-`ready` / `blocked` verdict, and the Orchestrator will not advance on `blocked`. The only skip is an explicit
-"no references, just build it", which is recorded in `STATE.md → Decisions`. Contract:
-`shared/reference-research.md`.
+**Style cloner** (`tools/style_cloner`) — the 12-dimension reverse study behind
+Route B of the style gate; zero mandatory pip deps, ffmpeg only:
+```bash
+python3 tools/style_cloner/cloner.py doctor
+```
 
 ## 4. Check
 
-Start a new Antigravity session and say:
-> director, check my tools
+Start a session and say:
+> video editor, check my tools
 
 ## 5. Use
 
-Say what you want in simple words:
-- "make a 40 second video about how tides work"
 - "edit this video and cut the dead space: <path>"
+- "make a 40 second video about how tides work"
 - "reverse engineer this video: <path or link>"
+- "use the Graphite style" / "make it look like this creator: <link>"
+
+The agent walks you through: cut → style (or 5 font pairings + 5 palettes) →
+scene-by-scene breakout with preview images → 5 music picks → explained SFX plan →
+live preview → render **only when you say yes**.
 
 ## Where things end up
 
-- Projects: `projects/<slug>/` with `STATE.md` and per-agent folders.
-- Style skills made by the Style Agent: saved into your skills folder.
-- Films: VideoHub films folder (`hub_workspace` tells you where), or `projects/<slug>/render/output` for the ffmpeg fallback.
-- Music and SFX: you point the agents at your folders when asked.
+- Projects: `projects/<slug>/` with `STATE.md`, `script/cut.mp4`, scene plans +
+  `preview.png` per scene, `film.json`, `render/output/final.mp4`.
+- Reverse-engineered styles: `The styles/<slug>/skill.md` + measured tokens,
+  references and fonts — reusable on the next video.
+- Music and SFX: you point the agent at your folders when asked.

@@ -24,12 +24,12 @@ Desktop.ini
 
 # ---- Vendored skills: per-machine installs / user config ----
 # RealSFX: user library paths + generated index (regenerate with setup.py)
-agents/real-sfx/config.json
-agents/real-sfx/library_index.json
+tools/real-sfx/config.json
+tools/real-sfx/library_index.json
 # Reanimate: bun install output (regenerate with setup.sh)
-agents/reanimate/scripts/node_modules/
+tools/reanimate/scripts/node_modules/
 # Moodreel: npm install output for render/render.mjs (regenerate with npm ci)
-agents/moodreel/node_modules/
+tools/moodreel/node_modules/
 # Moodreel: per-project measurements / rendered films written under projects/
 projects/*/references/research/evidence/
 projects/*/references/research/out/

@@ -1,5 +1,5 @@
 /**
- * Scene components — the shared visual vocabulary every agent can now request.
+ * Scene components — the visual vocabulary the video editor agent can request.
  * All are pure functions of the frame; no wall-clock, no random seeds at render.
  */
 import React from "react";

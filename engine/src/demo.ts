@@ -46,8 +46,8 @@ export const demoFilm: FilmSpecInput = {
         kind: "title",
         id: "title",
         kicker: "Video Editing Agent",
-        title: "One engine. Every agent.",
-        subtitle: "TypeScript + Remotion + Three.js rendering core, shared by all 18 agents.",
+        title: "One engine. One agent.",
+        subtitle: "TypeScript + Remotion + Three.js rendering core for the single video editor agent.",
         align: "center",
         wordStagger: true,
       },
@@ -177,7 +177,7 @@ export const demoFilm: FilmSpecInput = {
   ],
   captions: {
     cues: [
-      { start: 0.3, end: 1.6, text: "one engine for every agent", highlight: "every" },
+      { start: 0.3, end: 1.6, text: "one engine for one agent", highlight: "one" },
       { start: 1.7, end: 3.0, text: "typed end to end", highlight: "typed" },
       { start: 3.4, end: 4.6, text: "real three d", highlight: "three" },
       { start: 7.4, end: 8.6, text: "validated before render", highlight: "validated" },
