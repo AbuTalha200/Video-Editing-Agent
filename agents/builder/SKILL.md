@@ -25,6 +25,11 @@ Shared contracts: `../../shared/` (`engine-contract.md`, `editor-contract.md`, `
 Write `projects/<slug>/film.draft.json` following `shared/engine-contract.md` §2–§3.
 
 - Copy `meta.aspect` and target length from the brief. `fps` defaults to 30.
+- **If the edit has a cut plan**, render it with a `video` shot's `segments` instead of flattening the
+  keep ranges away: copy `cleaned-timeline.json`'s `keep[]` into `scene.segments` (each with
+  `audio: {volume: 1}` so lip-sync survives). `cut_engine.py to-film` writes this draft for you:
+  `python3 tools/cut_engine.py to-film --plan script/cleaned-timeline.json --src media/x.mp4 --out film.draft.json`.
+  Do not pre-render a joined file and point at it — segments keep the film one render.
 - Map each approved scene to a shot. Prefer the scene type that matches its intent:
   `three` for product/hero beats, `title`/`text` for statements, `stat` for numbers,
   `chart` for data, `captions` for talking head, `image`/`video` for real material.

@@ -20,6 +20,19 @@ Shared contracts: `../../shared/` (`engine-contract.md`, `editor-contract.md`, `
 ## Step 1 — Read the brief
 Extract: the single idea, the must-show elements, the must-avoid, the acceptance criteria. If the brief is vague, stop and ask the Creative Director; do not guess.
 
+## Step 2a — Copy motion from a reference (Reanimate, when asked)
+If the user says "like this / copy this animation / same as X" and hands over
+a reference (website, screen recording, mp4/mov/webm, gif, Lottie), use
+**Reanimate** (`../reanimate`) first: it records the reference frame-by-frame,
+writes a motion spec (trigger, timing ±80 ms, easing, stagger), builds the
+clone, and verifies it frame-by-frame. Setup once with
+`bash ../reanimate/scripts/setup.sh` (needs Bun).
+
+Then port the proven spec into a `FilmSpec` shot (Step 2 below) so the final
+render still goes through `engine/`. Reanimate's output is CSS/GSAP/three.js —
+treat it as the measured motion contract, not the final renderer. Only clone
+what the user may use.
+
 ## Step 2 — Design 3 variants
 Make them genuinely different, not color swaps. Example axes:
 - **A — clean/editorial**: restrained type, precise spacing.
@@ -91,6 +104,27 @@ Write the chosen id to `scenes/scene-NN/selected.txt` and update `STATE.md`.
 | `scenes/scene-NN/preview.html` | side-by-side compare |
 | `scenes/scene-NN/selected.txt` | chosen variant |
 | `STATE.md` update | picks |
+
+## Transitions — pick from a measured library, not vibes
+The engine ships 9 transitions; `agents/motion-pack/transitions` (MIT) adds **50 named ones** with
+beat-timed defaults, paired SFX and honest when-to-use / when-to-avoid notes, plus all **58 ffmpeg
+xfade modes** for the footage path.
+
+```bash
+python3 tools/transition_lib.py pick <bpm>        # what lands on whole frames at this tempo
+python3 tools/transition_lib.py show whip         # timing, params, SFX, advice
+python3 tools/transition_lib.py search "montage"  # by tag / reason
+```
+
+Rules when choosing:
+- **One transition per beat, not per cut.** Read `pick <bpm>` — a 1200 ms dissolve on a 128 BPM grid is
+  2.6 beats and will feel late; `flash` (117 ms) is the only one that fits inside a 16th note.
+- **Respect the avoid notes.** They are measured, not taste: flash warns about photosensitivity above
+  3 per second, whip warns about more than 3 in a row in a premium piece.
+- **Match the pair to the SFX** the entry lists (`show` prints them) so picture and sound land together.
+- **Vary the family** across a film: 8 whips in a row reads as a template. Alternate direction too.
+- On the footage path use `transition_lib.py xfade <mode>` and follow `tools/cut_engine.py`'s
+  one-pass trim+concat so the transition sits exactly on the cut frame.
 
 ## Rules
 - 3 variants per scene, fixed.

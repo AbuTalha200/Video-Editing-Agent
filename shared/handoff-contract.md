@@ -26,12 +26,20 @@ projects/<slug>/
   STATE.md
   brief/
     creative-brief.md
+  references/                      # Phase 0c output (gate: shared/reference-research.md)
+    RESEARCH.md                    # verdict + 5 techniques + clichés + gap + index
+    refs.md                        # licence table
+    raw/                           # saved reference files
+    research/                      # Moodreel project: MEASURE.md, evidence/, style pack
   style/
     style-kit.md
   script/
     script.md
     transcript.json
-    cleaned-timeline.json
+    cleaned-timeline.json     # written by tools/cut_engine.py detect
+    cut.mp4                   # the rendered cut (what the user watches)
+    cut-report.md             # every cut + reason + before/after lengths
+    cut.draft.json            # optional: the same plan as an engine FilmSpec draft
     motion-annotations.md
   scenes/
     scene-01/

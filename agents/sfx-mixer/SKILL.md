@@ -27,9 +27,24 @@ Place effects on: text in, transitions, key hits, counters, reveals. Not on ever
 
 ## Step 2 — Source sounds
 Priority:
-1. User's SFX folder.
-2. Free-licensed (Freesound, Mixkit, Pixabay).
-3. Synthesize with ffmpeg or code.
+1. **RealSFX** (`../real-sfx`) when the user has a real library — real
+   recordings placed on the exact frame, never synthesized. Run
+   `python ../real-sfx/scripts/setup.py check` first; if no library is
+   configured, `init --uisfx` gives 78 CC0 UI cues.
+2. **Earshot** (`../earshot`, bridge: `../../tools/earshot_bridge.py`) when no
+   library fits or the user has none — code-rendered sounds from words, no
+   library needed:
+   ```bash
+   python3 ../../tools/earshot_bridge.py doctor
+   python3 ../../tools/earshot_bridge.py make "a soft whoosh" -o sfx/assets/whoosh.wav
+   ```
+   `tools/style_cloner/audio_engine.py` already calls Earshot first for every
+   storyboard cue (it maps the cue type to words, caches per type/seed, and falls
+   through to your library and then the synth). For a one-off sound, use the
+   bridge directly. If Earshot is not installed, say so and continue to step 3.
+3. User's SFX folder (ask once).
+4. Free-licensed (Freesound, Mixkit, Pixabay).
+5. Synthesize with ffmpeg or code (`tools/style_cloner/audio_engine.py`).
 
 Record license/attribution for fetched sounds. Save new sounds into the user's sounds folder and list what you added.
 

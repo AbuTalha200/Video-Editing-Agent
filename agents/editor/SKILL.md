@@ -35,7 +35,7 @@ Rules:
 - Preserve intentional pauses for emphasis.
 - Show the cut list with timestamps and reasons if the user asked to review edits.
 
-Write `script/cleaned-timeline.json`:
+**Run the cut, do not just describe it.** `tools/cut_engine.py` does the detection and the render:
 ```json
 {
   "source": "path",
@@ -46,7 +46,37 @@ Write `script/cleaned-timeline.json`:
 }
 ```
 
-## Step 3 — Script
+```bash
+# 1. detect: silence, fillers, repeats -> a plan you can read
+python3 tools/cut_engine.py detect <source> \
+    --transcript script/transcript.json \
+    --out script/cleaned-timeline.json
+
+# 2. render the cut so the user can watch it (not only read the plan)
+python3 tools/cut_engine.py cut <source> \
+    --plan script/cleaned-timeline.json \
+    --out script/cut.mp4 \
+    --report script/cut-report.md
+
+# 3. or hand the same plan to the engine, so the cut renders inside the film
+python3 tools/cut_engine.py to-film --plan script/cleaned-timeline.json \
+    --src media/<name>.mp4 --out script/cut.draft.json
+```
+
+Defaults: silence `-35 dB` / `0.6 s`, `0.09 s` handles so joins breathe, filler words skipped only when
+isolated by pauses (so "to like focus" keeps its "like"), repeated words keep the first take.
+Override with `--noise-db`, `--min-silence`, `--handles`, `--no-fillers`, `--no-repeats`.
+If `ffprobe` is missing, the tool falls back to reading `ffmpeg -i` — it still works.
+
+**Crossfades between kept clips:** `python3 tools/transition_lib.py xfade <mode> --duration 0.4 --offset <s>`
+prints the `xfade` filter string; `transition_lib.py pick <bpm>` tells you which length lands on the beat.
+A hard cut is the default and usually right — add a dissolve only where time passes or a section ends.
+
+**A cut must never change meaning.** If a detected cut removes a word the sentence needs, edit the plan
+(or pass `--handles 0.12`), re-render, and say what you changed.
+
+Write `script/cleaned-timeline.json` (this is what `cut_engine.py detect` writes — the shape below is the
+contract):
 - If the user gave a script, use it; optionally tighten it.
 - If not, write one from the transcript and the brief: hook, beats, ending, with rough times.
 - For a script-only job, write the full script with scene beats.
@@ -71,12 +101,16 @@ Save the final narration text + timings for the Caption Agent. Do not style capt
 | File | Contents |
 |---|---|
 | `script/transcript.json` | word/segment timings |
-| `script/cleaned-timeline.json` | cuts + keep ranges |
+| `script/cleaned-timeline.json` | cuts + keep ranges (written by `cut_engine.py detect`) |
+| `script/cut.mp4` | the rendered cut, watchable |
+| `script/cut-report.md` | every cut with its reason and evidence, before/after lengths |
 | `script/script.md` | table with narration, on-screen, motion annotations |
 | `script/motion-annotations.md` | moments + intent + type + priority |
 | `STATE.md` update | cut stats, script source, approval |
 
 ## Rules
 - Never delete source media.
+- The cut is a file, not a paragraph: if `script/cut.mp4` does not exist, the edit did not happen.
+- Report the before/after duration and which cuts you refused to make (meaning).
 - If a cut would change meaning, keep it and flag it.
 - Say what you could not do (e.g., no speech model).

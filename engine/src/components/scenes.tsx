@@ -12,6 +12,8 @@ import {
   interpolate,
   staticFile as engineStatic,
   Sequence,
+  Series,
+  Audio,
 } from "remotion";
 import type {
   CaptionSceneT,
@@ -333,12 +335,73 @@ export const ImageSceneView: React.FC<{ scene: ImageSceneT; design: DesignTokens
 
 export const VideoSceneView: React.FC<{ scene: VideoSceneT; design: DesignTokensT }> = ({ scene, design }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
+
+  // A cut list: play disjoint source pieces back-to-back in one scene.
+  // Each piece is a <Series.Sequence> over an OffthreadVideo that seeks to its
+  // own source start and holds for exactly that piece's length.
+  if (scene.segments && scene.segments.length > 0) {
+    const segs = scene.segments;
+    return (
+      <AbsoluteFill style={{ background: design.palette.bg }}>
+        <Series>
+          {segs.map((seg, i) => {
+            const end = seg.end ?? seg.start + 1e9; // omitted end: runs out
+            const seconds = Math.max(0.04, (end - seg.start) / (seg.speed || 1));
+            const frames = Math.max(1, Math.round(seconds * fps));
+            return (
+              <Series.Sequence key={i} durationInFrames={frames}>
+                <AbsoluteFill>
+                  <OffthreadVideo
+                    src={src(scene.src)}
+                    startFrom={Math.round(seg.start * fps)}
+                    playbackRate={seg.speed || 1}
+                    muted={!seg.audio && scene.muted}
+                    volume={seg.audio ? seg.audio.volume : scene.volume}
+                    style={{ width: "100%", height: "100%", objectFit: scene.fit }}
+                  />
+                  {/* Audio is trimmed per segment so the cut keeps lip-sync. */}
+                  {seg.audio ? (
+                    <Audio
+                      src={src(scene.src)}
+                      startFrom={Math.round(seg.start * fps)}
+                      playbackRate={seg.speed || 1}
+                      volume={seg.audio.volume}
+                    />
+                  ) : null}
+                </AbsoluteFill>
+              </Series.Sequence>
+            );
+          })}
+        </Series>
+        {scene.caption ? (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 90,
+              textAlign: "center",
+              fontFamily: design.fonts.heading,
+              fontWeight: 800,
+              fontSize: design.type.h3,
+              color: design.palette.text,
+              textShadow: "0 4px 24px rgba(0,0,0,0.7)",
+            }}
+          >
+            {scene.caption}
+          </div>
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
   return (
     <AbsoluteFill style={{ background: design.palette.bg }}>
       <OffthreadVideo
         src={src(scene.src)}
         startFrom={scene.startFrom}
+        trimAfter={scene.trimAfter}
         muted={scene.muted}
         volume={scene.volume}
         style={{ width: "100%", height: "100%", objectFit: scene.fit }}

@@ -10,13 +10,18 @@ You decide **where** motion graphics go and **what they must communicate**. You 
 Shared contracts: `../../shared/`.
 
 ## Inputs
+- **`references/RESEARCH.md` — required, `verdict: ready`.** If it is missing or `blocked`, stop: send the work back
+  to `../reference-scout` with `STATE.md → blockers: reference-research`. You do not write a brief from the script alone.
 - `script/script.md`, `script/motion-annotations.md`
 - `style/style-kit.md`
 - Brand kit (`shared/brand-guardian.md`)
 - User's notes about what they like/dislike
 
+Read the research **before** choosing scenes. Every brief must trace to it: at least one of the five techniques, or
+the "gap we can own", has to show up in `## References consulted` — or you say why you deliberately went another way.
+
 ## Step 1 — Choose scenes
-- Read the script and annotations.
+- Read `references/RESEARCH.md`: the 5 techniques, the cliché list, the gap. Then read the script and annotations.
 - Pick every moment where a graphic earns its place: hook, key explanations, data, transitions, 3D demos, counters, maps, ending.
 - Do not force graphics onto every scene.
 - For long videos (> 10 min) or > 12 candidate scenes, cap the first round at 12 and list the rest as "next round".
@@ -50,7 +55,12 @@ priority: must-have | nice-to-have
 - fonts: ...
 - logo: ...
 
-## Reference keywords (for Asset Hunter)
+## References consulted
+- Technique #<n> from `references/RESEARCH.md` — <how it is used here, with its number>
+- Gap we can own — <how this scene takes it>
+- (or: deliberately ignored because <reason>)
+
+## Reference keywords (for targeted Asset Hunter follow-up)
 - Pinterest: <queries>
 - 21st.dev: <queries>
 - Dribbble/Behance: <queries>

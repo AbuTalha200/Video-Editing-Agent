@@ -3,8 +3,20 @@
 updated: <ISO timestamp>
 phase: 0
 status: in-progress
-next_gate: style
+next_gate: job-type
 blockers: none
+
+## Job type (decides which gates run — shared/job-types.md)
+- type: not-set               # cut | re-cut | motion | restyle | fix
+- research_mode: not-set      # full | light | skipped
+
+## Reference research (Phase 0c — required unless the job type skips it)
+- verdict: not-run            # not-run | ready | blocked | skipped
+- sources searched: 0
+- motion pieces watched: 0
+- files saved: 0
+- RESEARCH.md: references/RESEARCH.md
+- skipped because: —          # job type, or an explicit user instruction
 
 ## Brief
 - goal:

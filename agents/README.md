@@ -20,5 +20,11 @@
 | 16 | Audio Cloner (StyleClone v3) | `agents/audio-cloner` | 1d (SFX, ducking, LUFS) |
 | 17 | Style-Clone Auditor (StyleClone v3) | `agents/style-clone-auditor` | QA (18-metric audit) |
 | 18 | Motion Craft Reviewer ($1K Agency Bar) | `agents/motion-craft-reviewer` | Pre-Prod + Preview + Final QA |
+| 19 | Earshot (optional, vendored) | `agents/earshot` | 7 (code-rendered SFX) |
+| 20 | RealSFX (optional, vendored) | `agents/real-sfx` | 7 (real recorded SFX) |
+| 21 | Reanimate (optional, vendored) | `agents/reanimate` | 5 (copy motion from a reference) |
+| 22 | Reference Scout (creativity gate) | `agents/reference-scout` | 0c (research before design) |
+| 23 | Moodreel (vendored, creativity engine) | `agents/moodreel` | 0c + 1 (measure & distill) |
+| 24 | Motion-pack transitions (vendored) | `agents/motion-pack` | 5 (50 transitions + 58 xfade) |
 
-Shared contracts live in `shared/`. Project template lives in `projects/_template/`. StyleClone v3 engine lives in `tools/style_cloner/`.
+Shared contracts live in `shared/`. Project template lives in `projects/_template/`. StyleClone v3 engine lives in `tools/style_cloner/`. Third-party licences: `THIRD-PARTY-NOTICES.md`.
