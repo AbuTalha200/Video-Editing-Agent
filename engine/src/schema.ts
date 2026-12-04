@@ -246,11 +246,39 @@ export const ImageScene = z.object({
   caption: z.string().optional(),
 });
 
+/**
+ * One contiguous piece of a source file. `start`/`end` are source seconds.
+ * A cut plan's keep ranges map straight onto these.
+ */
+export const VideoSegment = z.object({
+  /** Seconds into the source where this piece starts. */
+  start: z.number().min(0),
+  /** Seconds into the source where it ends. Omit to run to the source's end. */
+  end: z.number().min(0).optional(),
+  /** Playback rate for this piece (0.5 = half speed). */
+  speed: z.number().min(0.1).max(4).default(1),
+  /**
+   * Play this piece's audio too, trimmed in sync with the picture. This is what
+   * makes a cut list keep its sound: each keep range carries its own audio.
+   * `volume` is 0–1 (use the film-level `audio` tracks for music beds).
+   */
+  audio: z.object({ volume: z.number().min(0).max(1).default(1) }).optional(),
+});
+
 export const VideoScene = z.object({
   ...SceneBase,
   kind: z.literal("video"),
   src: z.string(),
   startFrom: z.number().default(0),
+  /** Source seconds to stop at. Omit to play to the source's end. */
+  trimAfter: z.number().min(0).optional(),
+  /**
+   * Disjoint pieces cut from `src` and played back-to-back, each with its own
+   * speed. This is how an edit (cut list) renders in a single scene — no
+   * pre-render of the joined file needed. When `segments` is set, `startFrom`
+   * and `trimAfter` are ignored.
+   */
+  segments: z.array(VideoSegment).optional(),
   muted: z.boolean().default(true),
   volume: z.number().default(0),
   fit: z.enum(["cover", "contain"]).default("cover"),

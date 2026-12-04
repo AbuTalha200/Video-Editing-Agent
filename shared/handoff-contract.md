@@ -36,7 +36,10 @@ projects/<slug>/
   script/
     script.md
     transcript.json
-    cleaned-timeline.json
+    cleaned-timeline.json     # written by tools/cut_engine.py detect
+    cut.mp4                   # the rendered cut (what the user watches)
+    cut-report.md             # every cut + reason + before/after lengths
+    cut.draft.json            # optional: the same plan as an engine FilmSpec draft
     motion-annotations.md
   scenes/
     scene-01/

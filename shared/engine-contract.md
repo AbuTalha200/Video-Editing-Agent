@@ -79,7 +79,7 @@ Defined in `engine/src/schema.ts` (TypeScript + Zod). Shape:
 | `text` | bold statements, stacked type | `lines[]`, `highlight`, `size`, `underline` |
 | `stat` | numbers, odometers | `value`, `prefix`, `suffix`, `decimals`, `label` |
 | `image` | photos, screenshots | `src`, `fit`, `kenBurns`, `overlay`, `caption` |
-| `video` | real footage | `src`, `startFrom`, `muted`, `fit`, `caption` |
+| `video` | real footage, or a cut list | `src`, `startFrom`, `trimAfter`, `segments[]` (`start`, `end`, `speed`, `audio.volume`), `muted`, `fit`, `caption` |
 | `chart` | bars / line / donut / progress | `chart`, `data[]`, `title`, `unit` |
 | `shape` | abstract motion, backgrounds | `shapes[]`, `headline` |
 | `code` | developer, technical explainers | `code`, `filename`, `typeSpeed` |

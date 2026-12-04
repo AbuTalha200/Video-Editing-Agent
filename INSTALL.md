@@ -97,7 +97,9 @@ No network is needed at runtime; it renders pages in local Chrome/Puppeteer.
 
 ## 3c. A note on the reference-first rule
 
-Every project now runs **Phase 0c — Reference research** before any style or creative-direction work. The agent
+Every **motion-graphics or restyle** project runs **Phase 0c — Reference research** before any style or
+creative-direction work. A plain **cut** job (just tighten footage) skips it — the job type is set in Phase 0
+and recorded in `STATE.md` (`shared/job-types.md`). The agent
 hunts the web, watches motion, and measures with Moodreel; the results go to `references/RESEARCH.md` with a
 `ready` / `blocked` verdict, and the Orchestrator will not advance on `blocked`. The only skip is an explicit
 "no references, just build it", which is recorded in `STATE.md → Decisions`. Contract:

@@ -48,6 +48,12 @@ Find VideoHub with `hub_workspace()`; never assume a path. If missing, tell the 
 
 Then expand the user's words into a brief: goal, audience/platform, aspect (16:9/9:16), fps (30/60), length, structure, voice (user voiceover or TTS), and material they already have (folders). Show it back in a few lines. Write `projects/<slug>/brief/creative-brief.md` and `STATE.md`.
 
+**Then set the job type** (`shared/job-types.md`) and record it in `STATE.md → Job type`:
+`cut` (just tighten/edit), `re-cut` (cut + graphics on top), `motion` (explainer, promo, new look) or
+`fix` (sync/captions/re-render). The job type decides which gates run — it is not a way to skip quality,
+it is the difference between "remove the pauses" and "invent a look". When the user was vague, ask once
+with the four types, recommending `cut` for existing footage and `motion` for none.
+
 ## Phase 0b — Engine check
 `engine/` is the default renderer for every project. Before the build phase:
 
@@ -58,19 +64,31 @@ cd engine && npm run typecheck
 If it fails, stop and report — do not route a build into a broken engine. If
 `node_modules` is missing, run `npm install` (offline-safe; no CDN downloads).
 
-## Phase 0c — Reference research (mandatory, before style and direction)
+## Phase 0c — Reference research (required unless the job type skips it)
 **No style gate, no creative-direction gate, no asset hunt runs before this gate passes.**
+Its depth comes from `shared/job-types.md`:
+
+| `research_mode` | Jobs | Depth |
+|---|---|---|
+| `full` | `motion`, `restyle` | 4 sources, 8 refs, 6 motion pieces, 5 techniques |
+| `light` | `re-cut` | 2 sources, 3 refs, 2 motion pieces, 3 techniques (graphic moments only) |
+| `skipped` | `cut`, `fix` | no gate; record the job type in `STATE.md` as the reason |
+
+If the brief asks for a **new look** or **new motion design**, the job is `motion`/`re-cut` and this gate
+turns on, however the user phrased it.
+
 Route to `reference-scout` (`../reference-scout`). It follows `shared/reference-research.md`:
 
-1. Hunts the subject, the mood, the form and the technique across at least 4 sources, saves at least 8 refs,
-   and *watches* at least 6 motion pieces (a still cannot show timing).
+1. Hunts the subject, the mood, the form and the technique at the depth above, and *watches* the motion
+   pieces (a still cannot show timing).
 2. Measures them with `agents/moodreel` and writes every finding with a source tag (observed / derived / inferred).
 3. Writes `references/RESEARCH.md` with 5 named techniques, the cliché list, the gap we can own, and a verdict.
 
 Show the user a compact table: sources, refs, the 5 techniques, and what you recommend. **Wait for approval.**
 If the quota is not met, the verdict is `blocked` and you say which rows are missing — do not advance.
 
-Skip only on explicit user instruction ("no references, just build it"); record it in `STATE.md → Decisions`.
+Skip only on the job-type rule above or explicit user instruction ("no references, just build it");
+either way, the skip is recorded in `STATE.md`.
 
 ## Phase 1 — Style gate
 Inputs: `references/RESEARCH.md` (`verdict: ready`). Every token in `style/style-kit.md` carries an
@@ -85,9 +103,12 @@ observed/derived/inferred tag from the research.
   > 3. Use an existing style skill (tell me which)
   > 4. Use the fallback house style
 
-## Phase 2 — Script gate
-Route to `editor`. It cuts dead space, filler words, and repeated lines, then writes `script/script.md`, `transcript.json`, `cleaned-timeline.json`, and `motion-annotations.md`.
-Ask the user to approve the script and cut list. Snapshot before/after.
+## Phase 2 — Script + cut gate
+Route to `editor`. It cuts dead space, filler words, and repeated lines, then writes `script/script.md`,
+`transcript.json`, `cleaned-timeline.json`, and `motion-annotations.md`. **The cut is real:**
+`tools/cut_engine.py` detects the cuts and renders them, so there is a file to watch, not just a plan.
+Ask the user to approve the script and cut list. Snapshot before/after
+(`versions/snapshots/<ts>/source.mp4` vs `script/cut.mp4`).
 
 ## Phase 3 — Creative Direction gate
 Route to `creative-director`. It reads `references/RESEARCH.md` **first**, then selects scenes and writes `scenes/scene-NN/direction-brief.md` (what each graphic must explain + how it should look + brand constraints + a `## References consulted` section citing the research).

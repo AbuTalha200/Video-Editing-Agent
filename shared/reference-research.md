@@ -14,12 +14,16 @@ Every project that has a style or motion-graphics brief passes through this gate
 ## Where it sits in the pipeline
 
 ```
-Phase 0 brief ─► Phase 0c REFERENCE RESEARCH ─► Phase 1 style ─► Phase 3 creative direction ─► Phase 4 asset hunt
+Phase 0 brief + job type ─► Phase 0c REFERENCE RESEARCH ─► Phase 1 style ─► Phase 3 creative direction ─► Phase 4 asset hunt
 ```
 
-Phase 0c is mandatory. If skipped, `STATE.md → blockers` gets `reference-research: missing` and the
-Orchestrator does not advance. The only skip is an explicit user instruction ("no references, just build it"),
-recorded in `STATE.md → Decisions` with the reason and the date.
+Phase 0c is required for `motion` and `restyle` jobs, `light` for `re-cut`, and skipped for `cut`/`fix` —
+the job type is decided in Phase 0 (`shared/job-types.md`). If a required mode is missing, `STATE.md →
+blockers` gets `reference-research: missing` and the Orchestrator does not advance. The other skip is an
+explicit user instruction ("no references, just build it"), recorded in `STATE.md` with the reason and date.
+
+**This gate never applies to a plain cut.** Removing pauses and filler does not need six reference films;
+see `shared/job-types.md` for what a `cut` job does instead (one style check: keep the source's existing look).
 
 ## What "enough" means — the quota
 

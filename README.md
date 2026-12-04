@@ -14,7 +14,8 @@ Turns simple words into a finished video:
    every finding tagged observed / derived / inferred, written to `references/RESEARCH.md`. No design happens
    before this gate is `ready`.
 2. Asks for a style (create new / reverse-engineer / pick existing) only when you didn't specify one.
-3. Cuts dead space, filler words, and repeated lines; produces a script with motion/3D placement annotations.
+3. Cuts dead space, filler words, and repeated lines — **for real**: `tools/cut_engine.py` detects the cuts
+   and renders `script/cut.mp4`, so the edit is a file you can watch, not a plan you have to trust.
 4. Creative Director writes a per-scene direction brief (what each graphic must explain + how it should look),
    citing the measured research. You approve.
 5. Asset Hunter does a targeted hunt for the specific gaps the briefs name, saves links + licenses.
@@ -65,7 +66,7 @@ ring, icosahedron, card, phone, coins, grid, particles.
 | Reference Scout | `agents/reference-scout` | **Phase 0c** — broad web research, measure refs, ready/blocked gate |
 | Moodreel (vendored) | `agents/moodreel` | Style measurement + distillation into a code kit (creativity engine) |
 | Style Agent | `agents/style-agent` | Create a style or reverse-engineer a reference |
-| Editor | `agents/editor` | Cut dead space/fillers/repeats, transcript, annotations |
+| Editor | `agents/editor` | Cut dead space/fillers/repeats (real render), transcript, annotations |
 | Creative Director | `agents/creative-director` | Scene selection + direction briefs + brand |
 | Asset Hunter | `agents/asset-hunter` | Targeted free-asset hunt for brief gaps + licenses |
 | Motion Designer | `agents/motion-designer` | 3 variants per scene + live preview |
@@ -84,6 +85,7 @@ ring, icosahedron, card, phone, coins, grid, particles.
 - `shared/qa-rubric.md` — cheap vs queue checks
 - `shared/brand-guardian.md` — brand consistency rules
 - `shared/licensing.md` — free-source + attribution rules
+- `shared/job-types.md` — **which gates a job needs**: `cut` / `re-cut` / `motion` / `restyle` / `fix`
 - `shared/reference-research.md` — **the creativity gate**: quotas, measurement rules, `RESEARCH.md` contract
 - `shared/fallback-style.md` — default navy/orange style
 - `shared/editor-contract.md` — VideoHub film contract
@@ -94,7 +96,7 @@ ring, icosahedron, card, phone, coins, grid, particles.
 
 See `INSTALL.md`. In short: copy the `agents/` and `shared/` folders into your
 Antigravity skills location, run `cd engine && npm install`, then say
-**"director, check my tools"**.
+**"director, check my tools"**. To edit footage, say **"edit this and cut the dead space: <path>"**.
 
 Third-party skills (Earshot, RealSFX, Reanimate, Moodreel) are vendored under
 `agents/` with licences in `THIRD-PARTY-NOTICES.md`. Moodreel needs
